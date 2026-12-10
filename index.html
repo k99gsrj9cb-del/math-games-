@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math playground</title>
-<meta name="claude:search" content="A colorful set of stand-alone math games for second graders: arrays, skip counting, coins and times tables 1 to 12. Kids pick a game from the home menu, then answer with big on-screen number pads, tap-to-build dot arrays and a hundred chart, with instant friendly feedback. Works on phones and computers, with no scores or sign-in. Like a digital pegboard and flash-card set.">
+<meta name="claude:search" content="A colorful set of stand-alone math games for second graders: arrays, skip counting, coins and times tables 1 to 12. Kids pick a game from the home menu, then answer with big on-screen number pads, tap-to-build dot arrays and a hundred chart, with instant friendly feedback and Easy, Medium and Challenge levels. Works on phones and computers, with no scores or sign-in. Like a digital pegboard and flash-card set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
@@ -53,6 +53,10 @@ footer{padding:36px 0 48px;color:var(--mut);font-size:15px}
 .game h1{font-size:clamp(32px,6vw,46px);color:var(--k)}
 .how{margin:8px 0 12px;max-width:38em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.lv{display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;background:var(--faint);margin:0 0 12px;width:min(100%,440px)}
+.lv button{min-height:56px;border-radius:14px;font:600 17px/1.1 Fredoka,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.lv .st{color:var(--sun);font-size:13px;letter-spacing:-1px}
+.lv button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 6px #0002;color:var(--k)}
 .chips small{width:100%;color:var(--mut);font-size:14px}
 .chip{min-width:48px;min-height:48px;padding:0 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);font:600 18px Fredoka,sans-serif}
 .chip[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
@@ -138,18 +142,24 @@ function seqRow(start,k,n,hide,hops){let h=`<div class="seq">`,ans=[],si=0;
  return{html:h+'</div>',ans}}
 const pickSet=(lo,hi,n)=>new Set(shuffle([...Array(hi-lo+1)].map((_,i)=>lo+i)).slice(0,n));
 const bags={};
-function fromBag(id,n){if(!bags[id]||!bags[id].length||bags[id].n!==n){bags[id]=shuffle([...Array(12)].map((_,i)=>i+1));bags[id].n=n}return bags[id].pop()}
+function fromBag(id,n,max){const key=n+'/'+max;if(!bags[id]||!bags[id].length||bags[id].key!==key){bags[id]=shuffle([...Array(max)].map((_,i)=>i+1));bags[id].key=key}return bags[id].pop()}
 const tab=v=>v==='All'?R(1,12):v;
+const LV=['Easy','Medium','Challenge'];
+const pondHtml=n=>{const cells=shuffle([...Array(24).keys()]).slice(0,n);return'<div class="pond">'+cells.map(c=>`<i style="left:${(c%6+.5)/6*100+R(-4,4)}%;top:${(Math.floor(c/6)+.5)/4*100+R(-5,5)}%"></i>`).join('')+'</div>'};
 
 const G=[
 {id:'array-explorer',sec:0,t:'Array Explorer',d:'Count rows and how many in each row.',ic:[3,4],
  how:'Rows go across. Count the rows, then how many are in each row, then find the total. Tap a box, then tap numbers.',
- make(){const r=R(2,5),k=R(2,6);return{html:dots(r,k)+`<p class="ln">{0} rows, {1} in each row</p><p class="ln">${Array(r).fill(k).join(' + ')} = {2}</p>`,ans:[r,k,r*k]}}},
+ make(_,L){const[r,k]=[[R(2,5),R(2,6)],[R(3,7),R(4,9)],[R(6,10),R(7,12)]][L];
+  return{html:dots(r,k)+`<p class="ln">{0} rows, {1} in each row</p>`+(L?`<p class="ln">${r} × ${k} = {2}</p>`:`<p class="ln">${Array(r).fill(k).join(' + ')} = {2}</p>`),ans:[r,k,r*k],
+  hint:L?`<p>Count by ${k}s: ${[...Array(r)].map((_,i)=>k*(i+1)).join(', ')}</p>`:''}}},
 {id:'build-it',sec:0,t:'Build It!',d:'Tap or drag to color an array.',ic:[2,5],
  how:'Tap dots (or drag your finger) to color the array. Start in the top-left corner. Tap a colored dot to clear it.',
- make(){let r,k;do{r=R(2,5);k=R(2,6)}while(r===k);const col=Math.random()<.35;
-  let g='<div class="peg">';for(let i=0;i<6;i++)for(let j=0;j<7;j++)g+=`<button data-i="${i}" data-j="${j}" aria-label="row ${i+1} dot ${j+1}" aria-pressed="false"></button>`;
-  return{html:`<p class="ask">${col?`Make <b>${k} columns</b> with <b>${r}</b> in each column.`:`Make <b>${r} rows</b> with <b>${k}</b> in each row.`}</p>`+g+'</div>',yay:`${r} rows of ${k} is ${r*k}.`,
+ make(_,L){const[mr,mc]=[[5,6],[7,8],[8,9]][L],[gr,gc]=L?[8,9]:[6,7];let r,k;do{r=R(2,mr);k=R(2,mc)}while(r===k||(L&&r*k<12));
+  const col=Math.random()<.35,text=L===2?(col?`Make an array of <b>${r*k}</b> dots with <b>${k}</b> columns.`:`Make an array of <b>${r*k}</b> dots with <b>${r}</b> rows.`)
+   :col?`Make <b>${k} columns</b> with <b>${r}</b> in each column.`:`Make <b>${r} rows</b> with <b>${k}</b> in each row.`;
+  let g=`<div class="peg" style="grid-template-columns:repeat(${gc},1fr);width:min(100%,${gc*52}px)">`;for(let i=0;i<gr;i++)for(let j=0;j<gc;j++)g+=`<button data-i="${i}" data-j="${j}" aria-label="row ${i+1} dot ${j+1}" aria-pressed="false"></button>`;
+  return{html:`<p class="ask">${text}</p>`+g+'</div>',yay:`${r} rows of ${k} is ${r*k}.`,
   custom(q,c,win,oops){const peg=q.querySelector('.peg'),cells=[...peg.children];let paint=null;
    const set=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};
    peg.addEventListener('pointerdown',e=>{const b=e.target.closest('.peg button');if(!b)return;e.preventDefault();paint=!b.classList.contains('on');set(b,paint)});
@@ -163,84 +173,106 @@ const G=[
     if(h*w!==on.length)return oops('Arrays are neat rectangles. Every row needs the same number.');
     if(h===r&&w===k)return win();
     if(h===k&&w===r)return oops('That one is turned sideways! Rows go across.');
+    if(L===2&&h*w!==r*k)return oops(`That array has ${h*w} dots. We need ${r*k}.`);
     oops(`You made ${h} ${h>1?'rows':'row'} with ${w} in each row. Try again!`)}}}}},
 {id:'peek-a-boo',sec:0,t:'Peek-a-Boo Arrays',d:'A napkin hides some cookies. How many in all?',ic:[3,3],
  how:'Some cookies are hiding under the napkin. Look at the top row and the first column to work out the whole array.',
- make(){const r=R(3,5),k=R(4,7),c0=R(2,k-2);return{html:dots(r,k,{cls:'cookie',cover:[2,c0+1,r+1,k+1]})+`<p class="ln">{0} rows, {1} in each row</p><p class="ln">Cookies in all: {2}</p>`,ans:[r,k,r*k]}}},
+ make(_,L){const[r,k]=[[R(3,5),R(4,7)],[R(4,7),R(5,9)],[R(5,8),R(6,10)]][L],c0=L?R(1,2):R(2,k-2),eat=R(2,6);
+  return{html:dots(r,k,{cls:'cookie',cover:[2,c0+1,r+1,k+1]})+`<p class="ln">{0} rows, {1} in each row</p><p class="ln">Cookies in all: {2}</p>`+(L===2?`<p class="ask">Then the dog eats ${eat} cookies. How many are left? {3}</p>`:''),
+  ans:L===2?[r,k,r*k,r*k-eat]:[r,k,r*k]}}},
 {id:'even-or-odd',sec:0,t:'Partner Up!',d:'Is the number even or odd?',ic:[2,4],
- how:'Even numbers can make partners with nobody left out. Pair them up if you want help, then choose Even or Odd.',
- make(){const n=R(5,20),cells=shuffle([...Array(24).keys()]).slice(0,n);let h='<div class="pond">';
-  cells.forEach(c=>{h+=`<i style="left:${(c%6+.5)/6*100+R(-4,4)}%;top:${(Math.floor(c/6)+.5)/4*100+R(-5,5)}%"></i>`});
+ how:'Even numbers can make partners with nobody left out. On harder levels, look at the ones digit: 0, 2, 4, 6 and 8 are even.',
+ make(_,L){if(L){let n,txt;if(L===1){n=R(21,99);txt=`<p class="big">${n}</p>`}else if(Math.random()<.5){n=R(101,999);txt=`<p class="big">${n}</p>`}else{const a=R(3,19),b=R(3,19);n=a+b;txt=`<p class="big">${a} + ${b}</p><p class="ask">Is the answer even or odd?</p>`}
+   return{html:txt+(txt.includes('answer')?'':'<p class="ask">Even or odd?</p>'),choices:['Even','Odd'],right:n%2,yay:L===2&&txt.includes('+')?`The answer is ${n}, which is ${n%2?'odd':'even'}.`:`It ends in ${n%10}, so it is ${n%2?'odd':'even'}.`}}
+  const n=R(5,20);
   const pair=q=>{q.querySelectorAll('.pond i').forEach((d,i)=>{d.style.left=(Math.floor(i/2)+.5)/Math.ceil(n/2)*100+'%';d.style.top=(i%2?68:32)+'%';d.classList.toggle('solo',n%2===1&&i===n-1)})};
-  return{html:h+`</div><p class="ask"><b>${n}</b> dots. Even or odd?</p><button class="soft pair">Line them up in pairs</button>`,choices:['Even','Odd'],right:n%2,
+  return{html:pondHtml(n)+`<p class="ask"><b>${n}</b> dots. Even or odd?</p><button class="soft pair">Line them up in pairs</button>`,choices:['Even','Odd'],right:n%2,
    yay:n%2?'One dot has no partner, so it is odd.':'Every dot has a partner, so it is even.',mount:q=>q.querySelector('.pair').onclick=()=>pair(q),onwin:pair}}},
 {id:'array-match',sec:0,t:'Array Match',d:'Find the words or numbers that match the array.',ic:[4,3],
  how:'Look at the array. Which one matches it? Remember: rows go across.',
- make(){const r=R(2,5),k=R(2,6),form=R(0,2),f=(a,b)=>form===0?`${a} × ${b}`:form===1?Array(a).fill(b).join(' + '):`${a} rows of ${b}`;
-  const pool=[];for(let a=2;a<=5;a++)for(let b=2;b<=6;b++)if(a*b!==r*k)pool.push([a,b]);
-  const opts=shuffle(pool).slice(0,3);if(form===2&&r!==k)opts[0]=[k,r];opts.push([r,k]);shuffle(opts);
+ make(_,L){const[mr,mk]=[[5,6],[7,8],[9,10]][L],r=R(2,mr),k=R(2,mk),form=L===2?pick([0,2]):R(0,2),f=(a,b)=>form===0?`${a} × ${b}`:form===1?Array(a).fill(b).join(' + '):`${a} rows of ${b}`;
+  let pool=[];if(L){for(const[a,b]of[[r,k+1],[r,k-1],[r+1,k],[r-1,k],[r+1,k-1],[r-1,k+1]])if(a>1&&b>1&&a*b!==r*k)pool.push([a,b])}
+  else for(let a=2;a<=5;a++)for(let b=2;b<=6;b++)if(a*b!==r*k)pool.push([a,b]);
+  const opts=shuffle(pool).slice(0,3);while(opts.length<3){const p=[R(2,mr),R(2,mk)];if(p[0]*p[1]!==r*k&&!opts.some(o=>o[0]*o[1]===p[0]*p[1]))opts.push(p)}if(form===2&&r!==k)opts[0]=[k,r];opts.push([r,k]);shuffle(opts);
   return{html:dots(r,k)+'<p class="ask">Which one matches?</p>',choices:opts.map(([a,b])=>f(a,b)),right:opts.findIndex(([a,b])=>a===r&&b===k),yay:`${r} rows of ${k} = ${r*k}.`}}},
 {id:'array-stories',sec:0,t:'Array Stories',d:'Word problems with rows and groups.',ic:[2,3],
  how:'Read the story. Tap "Show me a picture" if drawing the array would help.',
- make(){const nm=pick(NAMES),r=R(2,5),k=R(3,6),x=R(1,r*k-2),T=[
+ make(_,L){const nm=pick(NAMES),r=R(2,L?6:5),k=R(3,L?8:6),x=R(1,r*k-2),r2=R(2,5),k2=R(2,6),one=[
   ()=>[`${nm} puts stickers in ${r} rows. There are ${k} stickers in each row. How many stickers?`,r*k,dots(r,k)],
-  ()=>[`Chairs are set up in ${r} rows of ${k}. Then ${x} kids sit down. How many chairs are empty?`,r*k-x,dots(r,k)],
-  ()=>[`A muffin pan has ${r} rows of ${k} cups. ${nm} fills 2 pans. How many muffins?`,2*r*k,dots(r,k)+dots(r,k)],
   ()=>[`There are ${r*k} cookies in ${r} equal rows. How many cookies are in each row?`,k,dots(r,k,{cls:'cookie'})],
-  ()=>[`An egg carton has 2 rows of 6. ${nm} has ${r} full cartons. How many eggs?`,12*r,`<p>Skip count by 12s: ${[...Array(r)].map((_,i)=>12*(i+1)).join(', ')}</p>`],
-  ()=>[`${nm} plants ${r} rows of carrots with ${k} in each row, and 1 more row of ${k}. How many carrots?`,(r+1)*k,dots(r+1,k)]];
-  const [t,a,p]=pick(T)();return{html:`<p class="ask">${t}</p><p class="ln">Answer: {0}</p>`,ans:[a],hint:p}}},
+  ()=>[`An egg carton has 2 rows of 6. ${nm} has ${r} full cartons. How many eggs?`,12*r,`<p>Skip count by 12s: ${[...Array(r)].map((_,i)=>12*(i+1)).join(', ')}</p>`]],
+  two=[()=>[`Chairs are set up in ${r} rows of ${k}. Then ${x} kids sit down. How many chairs are empty?`,r*k-x,dots(r,k)],
+  ()=>[`A muffin pan has ${r} rows of ${k} cups. ${nm} fills 2 pans. How many muffins?`,2*r*k,dots(r,k)+dots(r,k)],
+  ()=>[`${nm} plants ${r} rows of carrots with ${k} in each row, and 1 more row of ${k}. How many carrots?`,(r+1)*k,dots(r+1,k)]],
+  hard=[()=>[`${nm} has ${r} rows of ${k} stickers and ${r2} rows of ${k2} stickers. How many stickers in all?`,r*k+r2*k2,dots(r,k)+dots(r2,k2)],
+  ()=>[`Box A has ${r} rows of ${k} crayons. Box B has ${r2} rows of ${k2}. How many more crayons are in the bigger box?`,Math.abs(r*k-r2*k2),dots(r,k)+dots(r2,k2)],
+  ()=>[`A garden has ${r} rows of ${k} flowers. ${nm} picks ${Math.min(x,9)} flowers, then plants ${k2} new ones. How many flowers now?`,r*k-Math.min(x,9)+k2,dots(r,k)],
+  ()=>[`There are ${r*k} chairs in ${k} equal rows. ${nm} adds 1 more row of the same size. How many chairs now?`,r*k+r,dots(k,r)]];
+  const [t,a,p]=pick(L===0?[...one,...two.slice(0,1)]:L===1?[...one,...two]:hard)();return{html:`<p class="ask">${t}</p><p class="ln">Answer: {0}</p>`,ans:[a],hint:p}}},
 {id:'hop-along',sec:1,t:'Hop Along',d:'Fill in the hops on the number line.',ic:[1,5],
- how:'The frog hops the same amount every time. Fill in the missing numbers.',opts:{lab:'Count by',list:[2,3,4,5,10,25,100],def:2},
- make(k){const s=k<=5?k*R(0,8):k===10?R(3,95):k===25?25*R(0,8):R(100,499);const{html,ans}=seqRow(s,k,6,pickSet(1,5,3),true);
-  return{html:`<p class="ask">Count by ${k}s</p>`+html,ans}}},
+ how:'The frog hops the same amount every time. Fill in the missing numbers. On Challenge, the frog sometimes hops backward!',opts:{lab:'Count by',list:[2,3,4,5,10,25,100],def:2},
+ make(k,L){let s=L===0?(k<=5?k*R(0,8):k===10?R(3,95):k===25?25*R(0,8):R(100,499)):k===100?R(101,399):k===25?25*R(1,12)+(L===2?R(1,9):0):R(11,k*12);
+  const back=L===2&&Math.random()<.5,n=L?7:6;if(back)s+=k*(n-1);const{html,ans}=seqRow(s,back?-k:k,n,pickSet(1,n-1,L?4:3),true);
+  return{html:`<p class="ask">${back?`Count <b>back</b> by ${k}s`:`Count by ${k}s`}</p>`+html,ans}}},
 {id:'missing-numbers',sec:1,t:'Missing Numbers',d:'Count on and count back. Watch out for new hundreds!',ic:[1,6],
  how:'Fill in the empty boxes. Some rows count back, and some cross into a new hundred!',
- make(){const h=R(1,8),sp=pick([[2,2*R(20,45)],[5,5*R(4,16)],[10,R(21,79)*10+R(1,9)],[10,h*100-40+R(1,9)],[100,R(1,2)*100+R(11,99)],[-10,R(50,59)*10+R(1,9)],[-100,900+R(11,99)],[3,3*R(0,3)],[4,4*R(0,3)],[25,pick([0,25,100])],[-5,5*R(16,30)],[-2,2*R(25,50)]]);
-  const[k,s]=sp,{html,ans}=seqRow(s,k,8,pickSet(1,7,R(3,4)));return{html:`<p class="ask">${k>0?`Count by ${k}s`:`Count <b>back</b> by ${-k}s`}</p>`+html,ans}}},
+ make(_,L){const h=R(1,8),E=[[2,2*R(0,20)],[5,5*R(0,10)],[10,10*R(0,8)],[3,3*R(0,3)],[4,4*R(0,3)],[25,pick([0,25])]],
+  M=[[2,2*R(20,45)],[5,5*R(4,16)],[10,R(21,79)*10+R(1,9)],[10,h*100-40+R(1,9)],[100,R(1,2)*100+R(11,99)],[-10,R(50,59)*10+R(1,9)],[-100,900+R(11,99)],[25,pick([0,25,100])],[-5,5*R(16,30)],[-2,2*R(25,50)]],
+  C=[[-10,h*100+R(20,49)],[10,h*100-50+R(1,9)],[-100,R(8,9)*100+R(1,99)],[-25,25*R(20,39)],[-5,h*100+R(1,6)*5],[3,R(40,80)],[4,R(60,100)],[50,R(1,9)*10+R(0,1)*5],[-3,R(60,90)],[25,R(1,9)+25*R(4,20)]];
+  const[k,s]=pick([E,M,C][L]),n=8,{html,ans}=seqRow(s,k,n,pickSet(1,7,[3,4,5][L]));return{html:`<p class="ask">${k>0?`Count by ${k}s`:`Count <b>back</b> by ${-k}s`}</p>`+html,ans}}},
 {id:'hundred-chart',sec:1,t:'Hundred Chart',d:'Tap every number you land on.',ic:[3,5],
- how:'Skip count and tap every number you land on. Start at the first one!',opts:{lab:'Count by',list:[2,3,4,5,10],def:5},
- make(k){const lim=k>=5?100:50,need=Math.floor(lim/k);let g=`<p class="ask">Count by ${k}s. Tap them all, up to ${lim}.</p><div class="hund">`;
+ how:'Skip count and tap every number you land on. On Challenge you start somewhere other than zero!',opts:{lab:'Count by',list:[2,3,4,5,6,7,8,9,10],def:5},
+ make(k,L){const lim=L===0&&k<5?50:100,st=L===2?R(1,k-1):k,need=Math.floor((lim-st)/k)+1;
+  let g=`<p class="ask">${L===2?`Start at <b>${st}</b>. Count by ${k}s. Tap them all, up to ${lim}.`:`Count by ${k}s. Tap them all, up to ${lim}.`}</p><div class="hund">`;
   for(let i=1;i<=lim;i++)g+=`<button data-n="${i}">${i}</button>`;
-  return{html:g+`</div><p class="left">Numbers to find: <b>${need}</b></p>`,yay:`You found all of the ${k}s!`,
+  return{html:g+`</div><p class="left">Numbers to find: <b>${need}</b></p>`,yay:'You found them all!',
   custom(q,c,win,oops){let found=0;c.innerHTML='';q.querySelector('.hund').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;const n=+b.dataset.n;
-   if(n%k){b.classList.add('no','bad');oops(`We skip ${n} when we count by ${k}s.`);setTimeout(()=>b.classList.remove('no','bad'),600);return}
+   if(n<st||(n-st)%k){b.classList.add('no','bad');oops(`We skip ${n} on this count.`);setTimeout(()=>b.classList.remove('no','bad'),600);return}
    b.classList.add('on');found++;q.querySelector('.left b').textContent=need-found;if(found===need)win();else say(pick(['Yes!','Good!','Keep hopping!','Nice!']),'ok')}}}}},
 {id:'piggy-bank',sec:1,t:'Piggy Bank',d:'Skip count coins to find the total.',ic:[2,2],
- how:'Count the coins. Write the running total under each coin. Biggest coins go first!',
- make(){const n=(lo,hi,v)=>Array(R(lo,hi)).fill(v);const set=pick([()=>n(4,7,10),()=>n(4,7,5),()=>n(2,4,25),()=>[...n(2,4,10),...n(2,4,5)],()=>[...n(1,2,25),...n(1,3,10),...n(2,4,1)],()=>[25,25,...n(1,2,10),...n(1,2,5),...n(1,3,1)]])();
-  let run=0,h='<div class="legend"><span>quarter 25¢</span><span>dime 10¢</span><span>nickel 5¢</span><span>penny 1¢</span></div><div class="coins">';const ans=[];
-  set.forEach((v,i)=>{run+=v;ans.push(run);h+=`<div class="cn"><span class="coin c${v}">${v}¢</span>{${i}}</div>`});
+ how:'Count the coins. Write the running total under each coin. On Challenge the coins are mixed up, so count the biggest first in your head!',
+ make(_,L){const n=(lo,hi,v)=>Array(R(lo,hi)).fill(v),S=[[()=>n(3,6,10),()=>n(3,6,5),()=>n(2,3,25),()=>n(3,8,1)],
+  [()=>n(4,7,10),()=>n(2,4,25),()=>[...n(2,4,10),...n(2,4,5)],()=>[...n(1,2,25),...n(1,3,10),...n(2,4,1)],()=>[25,25,...n(1,2,10),...n(1,2,5),...n(1,3,1)]],
+  [()=>[...n(2,4,25),...n(1,3,10),...n(1,2,5),...n(1,3,1)],()=>[...n(3,5,25),...n(2,3,10),...n(1,3,1)]]][L];
+  const set=pick(S)();let run=0,h='<div class="legend"><span>quarter 25¢</span><span>dime 10¢</span><span>nickel 5¢</span><span>penny 1¢</span></div><div class="coins">';
+  if(L===2){shuffle(set);const tot=set.reduce((a,b)=>a+b,0);h+=set.map(v=>`<div class="cn"><span class="coin c${v}">${v}¢</span></div>`).join('');
+   return{html:h+`</div><p class="ln">Total: {0}¢</p>`,ans:[tot],yay:tot>=100?`That is ${tot}¢, which is more than a dollar!`:`That is ${tot}¢ in all.`,hint:`<p>Put them in order: ${[...set].sort((a,b)=>b-a).map(v=>v+'¢').join(', ')}</p>`}}
+  const ans=[];set.forEach((v,i)=>{run+=v;ans.push(run);h+=`<div class="cn"><span class="coin c${v}">${v}¢</span>{${i}}</div>`});
   return{html:h+'</div>',ans,yay:`That is ${run}¢ in all.`}}},
 {id:'times-practice',sec:2,t:'Times Table Practice',d:'One fact at a time, with a picture if you need it.',ic:[4,4],
- how:'Pick a table. Some facts are flipped, so watch out! Tap "Show me a picture" for help.',opts:{lab:'Table',list:[1,2,3,4,5,6,7,8,9,10,11,12,'All'],def:2},
- make(t){const a=tab(t),b=fromBag('tp',t),[x,y]=Math.random()<.4?[b,a]:[a,b];
-  return{html:`<p class="big">${x} × ${y} = {0}</p>`,ans:[x*y],hint:dots(x,y)+`<p>${x} rows of ${y}. Skip count by ${y}s: ${[...Array(x)].map((_,i)=>y*(i+1)).join(', ')}</p>`}}},
+ how:'Pick a table. Some facts are flipped, so watch out! On Challenge, find the missing number.',opts:{lab:'Table',list:[1,2,3,4,5,6,7,8,9,10,11,12,'All'],def:2},
+ make(t,L){const a=tab(t),b=fromBag('tp',t,L?12:6),[x,y]=Math.random()<.4?[b,a]:[a,b],help=dots(x,y)+`<p>${x} rows of ${y}. Skip count by ${y}s: ${[...Array(x)].map((_,i)=>y*(i+1)).join(', ')}</p>`;
+  if(L===2&&Math.random()<.6)return{html:`<p class="big">${x} × {0} = ${x*y}</p>`,ans:[y],hint:`<p>Count by ${x}s until you reach ${x*y}: ${[...Array(y)].map((_,i)=>x*(i+1)).join(', ')}</p>`};
+  return{html:`<p class="big">${x} × ${y} = {0}</p>`,ans:[x*y],hint:help}}},
 {id:'fact-pop',sec:2,t:'Fact Pop',d:'Pick the right answer bubble.',ic:[2,6],
- how:'Pick a table, then tap the right answer.',opts:{lab:'Table',list:[1,2,3,4,5,6,7,8,9,10,11,12,'All'],def:3},
- make(t){const a=tab(t),b=fromBag('fp',t),p=a*b,w=new Set([a*(b+1),a*Math.max(b-1,0),(a+1)*b,a+b,p+10,Math.abs(p-10),p+1].filter(v=>v!==p&&v>=0));
+ how:'Pick a table, then tap the right answer. On Challenge, find the missing number.',opts:{lab:'Table',list:[1,2,3,4,5,6,7,8,9,10,11,12,'All'],def:3},
+ make(t,L){const a=tab(t),b=fromBag('fp',t,L?12:6),p=a*b;
+  if(L===2&&Math.random()<.6){const w=new Set([b-1,b+1,b+2,b-2,a].filter(v=>v>0&&v!==b)),ch=shuffle([b,...shuffle([...w]).slice(0,3)]);return{html:`<p class="big">${a} × ? = ${p}</p>`,choices:ch,right:ch.indexOf(b),yay:`${a} × ${b} = ${p}.`}}
+  const w=new Set([a*(b+1),a*Math.max(b-1,0),(a+1)*b,a+b,p+10,Math.abs(p-10),p+1].filter(v=>v!==p&&v>=0));
   const ch=shuffle([p,...shuffle([...w]).slice(0,3)]);return{html:`<p class="big">${a} × ${b}</p>`,choices:ch,right:ch.indexOf(p),yay:`${a} × ${b} = ${p}.`}}},
 {id:'times-skip',sec:2,t:'Skip Count the Table',d:'Fill in the missing numbers in a times table.',ic:[1,4],
- how:'Count by the table number. Fill in the missing numbers.',opts:{lab:'Count by',list:[2,3,4,5,6,7,8,9,10,11,12],def:3},
- make(k){const{html,ans}=seqRow(k,k,12,pickSet(1,11,4));return{html:`<p class="ask">Count by ${k}s, all the way to ${k} × 12</p>`+html,ans}}}];
+ how:'Count by the table number. Fill in the missing numbers. On Challenge, count back down from the top!',opts:{lab:'Count by',list:[2,3,4,5,6,7,8,9,10,11,12],def:3},
+ make(k,L){const back=L===2,{html,ans}=back?seqRow(12*k,-k,12,pickSet(1,11,6)):seqRow(k,k,12,pickSet(1,11,L?6:3));
+  return{html:`<p class="ask">${back?`Count <b>back</b> by ${k}s, from ${k} × 12 down to ${k}`:`Count by ${k}s, all the way to ${k} × 12`}</p>`+html,ans}}}];
 
-const app=$('#app'),opt={};let cur=null,Q=null;
+const app=$('#app'),opt={};let cur=null,Q=null,lvl=0;
 function say(t,c){const f=$('#fb');if(!f)return;f.textContent=t;f.className='fb';void f.offsetWidth;f.className='fb '+(c||'')}
 function icon(g){const[r,c]=g.ic;return`<span class="ic" style="grid-template-columns:repeat(${c},9px)" aria-hidden="true">${'<i></i>'.repeat(r*c)}</span>`}
 function home(){cur=null;document.title='Math playground';
  const on=new Set([[1,2],[1,3],[1,4],[1,5],[2,2],[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[3,5]].map(a=>a.join()));let b='';
  for(let i=0;i<5;i++)for(let j=0;j<8;j++)b+=on.has(i+','+j)?`<i class="on" style="animation-delay:${(i*4+j)*40}ms"></i>`:'<i></i>';
- app.innerHTML=`<section class="hero"><div class="wrap"><div><h1>Math playground</h1><p>Arrays, skip counting and times tables 1 to 12. Pick any game. Each one makes a new puzzle every time, so you can play again and again.</p></div>
+ app.innerHTML=`<section class="hero"><div class="wrap"><div><h1>Math playground</h1><p>Arrays, skip counting and times tables 1 to 12. Pick any game, then pick a level: Easy, Medium or Challenge. Each game makes a new puzzle every time, so you can play again and again.</p></div>
  <div class="board" role="img" aria-label="A pegboard showing 3 rows of 4">${b}<span class="lab">3 rows of 4 = 12</span></div></div></section>`+
  SEC.map((s,i)=>`<section class="sec" style="--k:${s.c}"><div class="wrap"><h2>${s.n}</h2><p>${s.d}</p><div class="cards">${G.filter(g=>g.sec===i).map(g=>`<a class="cd" href="#${g.id}">${icon(g)}<div><b>${g.t}</b><span>${g.d}</span></div></a>`).join('')}</div></div></section>`).join('')+
  `<footer><div class="wrap">No scores, no sign-in, nothing saved. Just play.</div></footer>`}
 function open(g){cur=g;document.title=g.t+' · Math playground';const S=SEC[g.sec];
- app.innerHTML=`<div class="game wrap" style="--k:${S.c}"><nav class="top"><a class="back" href="#">← All games</a><span class="tag">${S.n}</span></nav><h1>${g.t}</h1><p class="how">${g.how}</p>${g.opts?'<div class="chips" role="group"></div>':''}<div class="play"><div class="q" id="q"></div><div><div class="fb" id="fb" aria-live="polite"></div><div id="ctl"></div></div></div></div>`;
- if(g.opts)chips();next()}
+ app.innerHTML=`<div class="game wrap" style="--k:${S.c}"><nav class="top"><a class="back" href="#">← All games</a><span class="tag">${S.n}</span></nav><h1>${g.t}</h1><p class="how">${g.how}</p><div class="lv" role="group" aria-label="Level"></div>${g.opts?'<div class="chips" role="group"></div>':''}<div class="play"><div class="q" id="q"></div><div><div class="fb" id="fb" aria-live="polite"></div><div id="ctl"></div></div></div></div>`;
+ levels();if(g.opts)chips();next()}
+function levels(){const el=$('.lv');el.innerHTML=LV.map((n,i)=>`<button aria-pressed="${i===lvl}" data-l="${i}"><span class="st">${'★'.repeat(i+1)}</span>${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;levels();next()}}
 function chips(){const g=cur,o=g.opts,v=opt[g.id]??o.def,el=$('.chips');
  el.setAttribute('aria-label',o.lab);el.innerHTML=`<small>${o.lab}:</small>`+o.list.map(x=>`<button class="chip" aria-pressed="${x===v}" data-v="${x}">${x}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const x=b.dataset.v;opt[g.id]=isNaN(x)?x:+x;chips();next()}}
-function next(){const g=cur,q=Q=g.make(opt[g.id]??g.opts?.def),qe=$('#q'),ce=$('#ctl');say('');
+function next(){const g=cur,q=Q=g.make(opt[g.id]??g.opts?.def,lvl),qe=$('#q'),ce=$('#ctl');say('');
  qe.innerHTML=q.html.replace(/\{(\d+)\}/g,(m,i)=>`<button class="slot" data-i="${i}" aria-label="Answer box ${+i+1}"></button>`)+(q.hint?'<div class="hint" hidden></div>':'');
  ce.innerHTML='';ce.onclick=null;if(q.mount)q.mount(qe);
  if(q.ans)numMode(qe,ce,q);else if(q.choices)choiceMode(qe,ce,q);else q.custom(qe,ce,()=>win(q),m=>say(m,'no'))}
