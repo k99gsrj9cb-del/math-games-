@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math playground</title>
-<meta name="claude:search" content="A colorful set of stand-alone math games for second graders: arrays, skip counting, coins and times tables 1 to 12. Kids pick a game from the home menu, then answer with big on-screen number pads, tap-to-build dot arrays and a hundred chart, with instant friendly feedback and Easy, Medium and Challenge levels. Works on phones and computers, with no scores or sign-in. Like a digital pegboard and flash-card set.">
+<meta name="claude:search" content="A colorful set of stand-alone math games for second graders: adding and subtracting with place value disks, number bonds, number lines and tape diagrams, plus place value to 1,000, money, picture graphs, telling time, shapes and equal parts, arrays, skip counting and times tables. Kids pick a game from the home menu, then answer with big on-screen number pads, tap-to-build dot arrays and a hundred chart, with instant friendly feedback and Easy, Medium and Challenge levels. Works on phones and computers, with no scores or sign-in. Like a digital pegboard and flash-card set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
    PICTURE: a big pegboard where a 3 by 4 array lights up; inside games, the dot arrays are the picture.
    COLOUR and TYPE: sunny yellow field, teal arrays, coral skip counting, blue times tables; Fredoka for numbers and titles, Andika body.
    LAYOUT: phone first; one column (question, feedback, pad); question beside pad above 860px. */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#141a2b);--card:light-dark(#ffffff,#1f2740);--ink:light-dark(#1d2433,#f3efe6);--mut:light-dark(#5b6475,#aab3c5);--line:light-dark(#eadfca,#34405f);--faint:light-dark(#efe7d6,#2c3654);--sun:#ffc83d;--sunbg:light-dark(#ffd65c,#2a3150);--teal:#0e9f9b;--coral:#f2603f;--blue:#3d6ee8;--ok:#1f9e55;--no:#d93d33;--k:var(--teal)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#141a2b);--card:light-dark(#ffffff,#1f2740);--ink:light-dark(#1d2433,#f3efe6);--mut:light-dark(#5b6475,#aab3c5);--line:light-dark(#eadfca,#34405f);--faint:light-dark(#efe7d6,#2c3654);--sun:#ffc83d;--sunbg:light-dark(#ffd65c,#2a3150);--teal:#0e9f9b;--coral:#f2603f;--blue:#3d6ee8;--pink:#d63d77;--plum:#7a52cc;--sea:#1479b8;--money:#2f8f5b;--olive:#6f7f12;--clock:#d4701a;--shape:#a43fbf;--ok:#1f9e55;--no:#d93d33;--k:var(--teal)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -111,6 +111,89 @@ footer{padding:36px 0 48px;color:var(--mut);font-size:15px}
 .ch.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .ch.no{opacity:.35;text-decoration:line-through}
 .hint{display:grid;gap:10px;justify-items:center;font-size:16px;color:var(--mut)}
+.pv{width:min(100%,440px);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.pvr{display:grid;grid-template-columns:26px repeat(3,minmax(0,1fr));border-top:2px solid var(--line)}
+.pvh{border-top:0;font-size:13px;color:var(--mut);background:var(--faint)}.pvh span{padding:4px 0}
+.pvl{display:grid;place-items:center;font:600 20px Fredoka,sans-serif;color:var(--k)}
+.pvc{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center;padding:6px 3px;min-height:40px;border-left:2px dashed var(--line)}
+.dk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 10px Fredoka,sans-serif;color:#fff;font-style:normal;box-shadow:inset 0 -2px 0 #0003}
+.d0{background:#3d6ee8;font-size:9px}.d1{background:#f2603f}.d2{background:#e09a00}
+.vt{font:600 26px/1.25 Fredoka,monospace;margin:4px auto;text-align:right;white-space:pre;color:var(--ink)}
+.bond{position:relative;width:220px;height:160px}.bond svg{position:absolute;inset:0;width:100%;height:100%}.bond path{stroke:var(--k);stroke-width:4;fill:none}
+.bw,.bp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--k);background:var(--card);display:grid;place-items:center;font:600 22px Fredoka,sans-serif}
+.bw{left:78px;top:4px}.b1{left:16px;top:92px}.b2{left:140px;top:92px}
+.bond .slot{min-width:1.9em;height:1.5em;border-width:2px;font-size:20px}
+.arrows{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font:600 clamp(20px,4.6vw,26px) Fredoka,sans-serif}
+.arrows .num{min-width:2.4em;height:1.6em}.arrows .slot{margin:0}
+.ar{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:var(--k);font-size:28px}.ar small{font-size:15px}
+.nlw{width:100%;overflow-x:auto;padding:4px 0}
+.nl{display:flex;align-items:flex-end;justify-content:center;font:600 clamp(14px,3.8vw,19px) Fredoka,sans-serif;min-width:max-content;margin:0 auto}
+.tk{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.4;background:linear-gradient(var(--ink),var(--ink)) no-repeat left bottom calc(1.4em + 6px)/100% 3px}.tk::before{content:'';width:3px;height:16px;background:var(--ink)}
+.hp{flex:1 0 auto;min-width:3.6em;display:flex;flex-direction:column;align-items:center;margin-bottom:calc(1.4em + 6px);border-bottom:3px solid var(--ink)}
+.hp .slot{font-size:1em;min-width:2.3em;height:1.5em;margin:0 0 2px}
+.arc{display:block;width:88%;height:20px;border:3px solid var(--k);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.td{width:min(100%,440px);display:grid;gap:8px}
+.tape{display:flex;border:3px solid var(--ink);border-radius:6px;overflow:hidden;min-height:44px}
+.tape span{display:grid;place-items:center;min-width:2.8em;padding:0 4px;font:600 18px Fredoka,sans-serif;background:color-mix(in srgb,var(--k) 22%,var(--card))}
+.tape span+span{border-left:3px solid var(--ink)}
+.tape .tq{background:color-mix(in srgb,var(--sun) 45%,var(--card))}
+.tape .gap{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--mut) 25%,transparent) 6px 9px)}
+.tape .gone{background:var(--faint);text-decoration:line-through;color:var(--mut)}
+.tdr{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;gap:8px}.tn{font-size:15px;text-align:right;color:var(--mut)}
+.brace{height:12px;border:3px solid var(--k);border-top:0;border-radius:0 0 12px 12px}
+.bl{text-align:center;font:600 18px Fredoka,sans-serif;color:var(--k)}
+.col{display:grid;gap:6px 3px;justify-content:center;align-items:center;justify-items:center;font:600 clamp(32px,9vw,42px)/1 Fredoka,sans-serif;margin:4px auto}
+.col .slot{min-width:0;width:1.35em;height:1.45em;margin:0;padding:0;font-size:1em}
+.col .slot.sc{font-size:20px;width:40px;height:32px;border-width:2px;border-color:var(--mut);border-radius:9px}
+.cg.x{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:3px;opacity:.55}
+.ngl{font:500 12px Andika,sans-serif;color:var(--mut)}
+.rule{grid-column:1/-1;justify-self:stretch;height:4px;background:var(--ink);border-radius:2px}
+.pvx{width:min(100%,460px);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.pvx .pvr{grid-template-columns:repeat(3,minmax(0,1fr))}.pvx .pvh b{color:var(--k)}
+.pvx .pvc{min-height:84px;align-content:flex-start;gap:3px;padding:5px 2px}.pvx .pvc:first-child,.pvf span:first-child{border-left:0}
+.pvx .dk{width:28px;height:28px;padding:0;font-size:11px;border:0;cursor:pointer}.pvx .d0{font-size:10px}
+.dk.kb{box-shadow:inset 0 0 0 3px #ffffffb0,inset 0 -2px 0 #0003}
+.dk.gone{opacity:.28;background-image:linear-gradient(135deg,transparent 44%,#c0201a 44% 56%,transparent 56%)}
+.dk.nw{animation:pop .35s}
+.pvf span{display:flex;flex-direction:column;gap:5px;padding:6px 5px;border-left:2px dashed var(--line)}
+.pb{min-height:42px;border-radius:12px;background:var(--card);border:2px solid var(--line);font:600 14px Fredoka,sans-serif;padding:0 6px}
+.pb:disabled{opacity:.35;cursor:default}.pvt{display:flex;justify-content:center;padding:6px;border-top:2px solid var(--line)}
+.cap{margin:-6px 0 0;font-size:15px;color:var(--mut);max-width:30em}
+.step{width:100%;display:grid;gap:10px;justify-items:center}
+.step+.step{border-top:2px dashed var(--line);padding-top:16px}
+.sh{display:flex;align-items:center;gap:10px;font-size:22px;color:var(--k);justify-self:start}
+.sh span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--k);color:#fff;font-size:18px}
+.tips{margin:0;padding:0 0 0 1.2em;text-align:left;justify-self:stretch;font-size:16px;line-height:1.45;color:var(--mut);display:grid;gap:4px}
+.tips b{color:var(--ink)}
+.tfs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tf{display:grid;grid-template-columns:repeat(5,30px);border:3px solid var(--ink);border-radius:6px;overflow:hidden}
+.tf i{width:30px;height:30px;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.tf i.a::after,.tf i.b::after{content:'';width:20px;height:20px;border-radius:50%;background:var(--teal)}
+.tf i.b::after{background:var(--coral)}.tf i.x::after{opacity:.3}
+.tf i.x::before{content:'';position:absolute;width:26px;height:3px;background:var(--no);transform:rotate(-45deg);z-index:1}
+.clk{width:min(76vw,260px);height:auto}.clkw{display:grid;place-items:center}
+.cf{fill:var(--card);stroke:var(--k);stroke-width:6}
+.tick{stroke:var(--mut);stroke-width:1.5}.tick.big{stroke:var(--ink);stroke-width:3}
+.clk text{font:600 18px Fredoka,sans-serif;fill:var(--ink)}
+.hh,.mh{stroke-linecap:round;transform-origin:100px 100px;transition:transform .35s}
+.hh{stroke:var(--ink);stroke-width:8}.mh{stroke:var(--k);stroke-width:5}.cc{fill:var(--ink)}
+.setb{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:0 auto}.setb .soft{min-height:56px;font-size:18px}
+.shp{width:min(70vw,230px);height:auto}
+.pg{fill:color-mix(in srgb,var(--k) 30%,var(--card));stroke:var(--k);stroke-width:4;stroke-linejoin:round}
+.pg.f2{fill:color-mix(in srgb,var(--k) 18%,var(--card))}.pg.f3{fill:color-mix(in srgb,var(--k) 45%,var(--card))}
+.pt{fill:var(--card);stroke:var(--ink);stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
+.pt.on{fill:color-mix(in srgb,var(--k) 70%,var(--card))}
+.bill{display:inline-grid;place-items:center;width:78px;height:40px;border-radius:6px;background:linear-gradient(#cfe8c9,#a9d39f);border:2px solid #4d8a45;color:#22501d;font:700 18px Fredoka,sans-serif;box-shadow:inset 0 0 0 4px #e3f2df}
+.coins .bill{align-self:center}
+.hl{font-size:.85em;color:var(--k)}
+.cmp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}.cmp span{padding:4px 10px;border-radius:12px;background:var(--faint)}
+.cmp .cq{background:none;font-size:1.4em;color:var(--k)}
+.pgx{width:min(100%,440px);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;text-align:left}
+.pgt{font:600 18px Fredoka,sans-serif;text-align:center}
+.pgr{display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.pgl{font-size:15px}.pgi{display:flex;flex-wrap:wrap;gap:4px}
+.pic{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--pc);box-shadow:inset 0 -2px 0 #0003;vertical-align:middle}
+.key{margin:4px 0 0;font-size:14px;color:var(--mut)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 @media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(8,1fr)}.q{border-radius:20px}.cd{min-height:84px}}
@@ -128,9 +211,17 @@ const CHEER=['You got it!','Nice work!','Super!','Way to go!','Awesome!','Yes, t
 const OOPS=['So close! Try again.','Not quite. Have another look.','Hmm, count again.','Almost! You can do it.'];
 const DC=['#0e9f9b','#f2603f','#3d6ee8','#e9a100','#d9457b','#1f9e55'];
 const NAMES=['Maya','Leo','Sam','Ava','Noah','Zoe','Eli','Rosa','Kai','Lin'];
+const ORDER=[3,4,5,1,0,6,7,8,9,2];
 const SEC=[{n:'Arrays',c:'var(--teal)',d:'Rows, equal groups, and adding row by row.'},
  {n:'Skip counting',c:'var(--coral)',d:'Hop by 2s, 3s, 5s, 10s, 25s and 100s, and count coins.'},
- {n:'Times tables',c:'var(--blue)',d:'Facts from 1 × 1 all the way to 12 × 12.'}];
+ {n:'Times tables',c:'var(--blue)',d:'Facts from 1 × 1 all the way to 12 × 12.'},
+ {n:'Adding',c:'var(--pink)',d:'Place value disks, number bonds, arrows and 10 more or 100 more, within 1,000.'},
+ {n:'Subtracting',c:'var(--plum)',d:'Unbundling with disks, counting up on a number line, and tape diagram stories.'},
+ {n:'Numbers to 1,000',c:'var(--sea)',d:'Expanded form, unit form, number words, and comparing with <, > and =.'},
+ {n:'Money',c:'var(--money)',d:'Coins, dollar bills, and making change from $1.'},
+ {n:'Picture graphs',c:'var(--olive)',d:'Read a picture graph and answer questions about it.'},
+ {n:'Time',c:'var(--clock)',d:'Read and set clocks to the nearest 5 minutes, with a.m. and p.m.'},
+ {n:'Shapes and equal parts',c:'var(--shape)',d:'Name shapes and cubes, and split shapes into halves, thirds and fourths.'}];
 
 function dots(r,c,o={}){let s=`<div class="arr ${o.cls||''}" style="--c:${c};--dc:${o.color||pick(DC)}" role="img" aria-label="${r} rows of ${c}">`;
  for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<i style="grid-area:${i+1}/${j+1}"></i>`;
@@ -229,7 +320,7 @@ const G=[
   custom(q,c,win,oops){let found=0;c.innerHTML='';q.querySelector('.hund').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;const n=+b.dataset.n;
    if(n<st||(n-st)%k){b.classList.add('no','bad');oops(`We skip ${n} on this count.`);setTimeout(()=>b.classList.remove('no','bad'),600);return}
    b.classList.add('on');found++;q.querySelector('.left b').textContent=need-found;if(found===need)win();else say(pick(['Yes!','Good!','Keep hopping!','Nice!']),'ok')}}}}},
-{id:'piggy-bank',sec:1,t:'Piggy Bank',d:'Skip count coins to find the total.',ic:[2,2],
+{id:'piggy-bank',sec:6,t:'Piggy Bank',d:'Skip count coins to find the total.',ic:[2,2],
  how:'Count the coins. Write the running total under each coin. On Challenge the coins are mixed up, so count the biggest first in your head!',
  make(_,L){const n=(lo,hi,v)=>Array(R(lo,hi)).fill(v),S=[[()=>n(3,6,10),()=>n(3,6,5),()=>n(2,3,25),()=>n(3,8,1)],
   [()=>n(4,7,10),()=>n(2,4,25),()=>[...n(2,4,10),...n(2,4,5)],()=>[...n(1,2,25),...n(1,3,10),...n(2,4,1)],()=>[25,25,...n(1,2,10),...n(1,2,5),...n(1,3,1)]],
@@ -255,15 +346,234 @@ const G=[
  make(k,L){const back=L===2,{html,ans}=back?seqRow(12*k,-k,12,pickSet(1,11,6)):seqRow(k,k,12,pickSet(1,11,L?6:3));
   return{html:`<p class="ask">${back?`Count <b>back</b> by ${k}s, from ${k} × 12 down to ${k}`:`Count by ${k}s, all the way to ${k} × 12`}</p>`+html,ans}}}];
 
+const PVN=[100,10,1],PLACE=['ones','tens','hundreds'],UNIT=['ten','hundred','thousand'];
+const dg=n=>[n%10,Math.floor(n/10)%10,Math.floor(n/100)];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function pvRow(n,lab){const d=dg(n).reverse();return`<div class="pvr"><span class="pvl">${lab}</span>`+d.map((c,i)=>`<span class="pvc">${Array(c).fill(`<i class="dk d${i}">${PVN[i]}</i>`).join('')}</span>`).join('')+'</div>'}
+const pvChart=rows=>`<div class="pv" role="img" aria-label="Place value chart with disks"><div class="pvr pvh"><span class="pvl"></span><span>hundreds</span><span>tens</span><span>ones</span></div>${rows}</div>`;
+function vert(a,b,op,ans){const w=Math.max(String(a).length,String(b).length,String(ans).length);const p=n=>String(n).padStart(w,' ');
+ return`<pre class="vt">  ${p(a)}\n${op} ${p(b)}\n${'—'.repeat(w+2)}\n  ${p(ans)}</pre>`}
+function addPair(L){for(;;){let a,b;if(L===0){a=R(11,88);b=R(11,99-a)}else if(L===1){a=R(25,150);b=R(15,199-a)}else{a=R(150,700);b=R(120,999-a)}
+ if(b<1)continue;const[a0,a1]=dg(a),[b0,b1]=dg(b),oR=a0+b0>=10,tR=a1+b1+(oR?1:0)>=10;
+ if(L===0&&!oR&&!tR)return[a,b];if(L===1&&oR!==tR)return[a,b];if(L===2&&oR&&tR)return[a,b]}}
+function subPair(L){for(;;){let a,b;if(L===0){a=R(25,99);b=R(11,a-5)}else if(L===1){a=R(100,200);b=R(20,a-10)}else{a=R(300,999);if(Math.random()<.5)a=Math.floor(a/100)*100+R(0,9);b=R(101,a-50)}
+ const[a0,a1]=dg(a),[b0,b1]=dg(b),oR=a0<b0,tR=a1-(oR?1:0)<b1;
+ if(L===0&&!oR&&!tR)return[a,b];if(L===1&&(oR||tR))return[a,b];if(L===2&&oR&&tR)return[a,b]}}
+function addSteps(a,b){const A=dg(a),B=dg(b),out=[];let c=0;
+ for(let i=0;i<3;i++){const s=A[i]+B[i]+c;if(i===2&&!s)break;out.push(`${cap(PLACE[i])}: ${A[i]} + ${B[i]}${c?' + 1':''} = ${s}`+(s>=10?`. Bundle 10 ${PLACE[i]} into 1 ${UNIT[i]}. ${s-10} left.`:''));c=s>=10?1:0}
+ if(c)out.push('1 thousand!');return out.join('<br>')}
+function subSteps(a,b){const A=dg(a),B=dg(b),out=[];
+ if(A[0]<B[0]){if(A[1]===0){A[2]--;A[1]+=10;out.push('No tens to unbundle, so unbundle 1 hundred into 10 tens first.')}A[1]--;A[0]+=10;out.push(`Unbundle 1 ten into 10 ones. Now there are ${A[0]} ones.`)}
+ if(A[1]<B[1]){A[2]--;A[1]+=10;out.push(`Unbundle 1 hundred into 10 tens. Now there are ${A[1]} tens.`)}
+ out.push(`Ones: ${A[0]} − ${B[0]} = ${A[0]-B[0]}`,`Tens: ${A[1]} − ${B[1]} = ${A[1]-B[1]}`);if(A[2]||B[2])out.push(`Hundreds: ${A[2]} − ${B[2]} = ${A[2]-B[2]}`);return out.join('<br>')}
+const bond=(w,p1,p2)=>`<div class="bond"><svg viewBox="0 0 220 160" aria-hidden="true"><path d="M110 38L48 118M110 38L172 118"/></svg><span class="bw">${w}</span><span class="bp b1">${p1}</span><span class="bp b2">${p2}</span></div>`;
+const ITEMS=['stickers','marbles','beads','shells','cards','apples','crayons','blocks'];
+const tp=parts=>`<div class="tape">${parts.map(p=>`<span class="${p.k||''}" style="flex:${Math.max(p.w,1)} 1 0">${p.l}</span>`).join('')}</div>`;
+const brace=t=>`<div class="brace"></div><div class="bl">${t}</div>`;
+const trow=(n,t)=>`<div class="tdr"><span class="tn">${n}</span>${t}</div>`;
+function story(L){const N=[100,200,1000][L],nm=pick(NAMES);let nm2;do nm2=pick(NAMES);while(nm2===nm);const it=pick(ITEMS),lo=L?12:5;
+ const T=[()=>{const a=R(lo,Math.floor(N*.6)),b=R(lo,N-a);return[`${nm} has ${a} ${it}. ${nm2} gives ${nm} ${b} more. How many ${it} does ${nm} have now?`,a+b,tp([{l:a,w:a},{l:b,w:b}])+brace('?')]},
+  ()=>{const t=R(lo*3,N),a=R(lo,t-lo);return[`There are ${t} ${it} in a box. ${a} are red and the rest are blue. How many are blue?`,t-a,tp([{l:a,w:a},{l:'?',w:t-a,k:'tq'}])+brace(t)]},
+  ()=>{const t=R(lo*3,N),a=R(lo,t-lo);return[`${nm} had ${t} ${it} and gave away ${a}. How many are left?`,t-a,tp([{l:a,w:a,k:'gone'},{l:'?',w:t-a,k:'tq'}])+brace(t)]},
+  ()=>{const x=R(lo*3,N),y=R(lo,x-lo);return[`${nm} has ${x} ${it}. ${nm2} has ${y}. How many more ${it} does ${nm} have?`,x-y,trow(nm,tp([{l:x,w:x}]))+trow(nm2,tp([{l:y,w:y},{l:'?',w:x-y,k:'gap tq'}]))]}],
+ M=[()=>{const x=R(lo*3,N),d=R(lo,x-lo);return[`${nm} has ${x} ${it}. ${nm2} has ${d} fewer than ${nm}. How many ${it} does ${nm2} have?`,x-d,trow(nm,tp([{l:x,w:x}]))+trow(nm2,tp([{l:'?',w:x-d,k:'tq'},{l:d,w:d,k:'gap'}]))]},
+  ()=>{const y=R(lo,Math.floor(N/2)),d=R(lo,N-y);return[`${nm2} has ${y} ${it}. ${nm} has ${d} more than ${nm2}. How many ${it} does ${nm} have?`,y+d,trow(nm2,tp([{l:y,w:y}]))+trow(nm,tp([{l:y,w:y},{l:d,w:d}]))+'<div class="bl">'+nm+': ?</div>']}],
+ C=[()=>{const x=R(Math.floor(N/4),Math.floor(N/2)),d=R(lo,x-lo);return[`${nm} has ${x} ${it}. ${nm2} has ${d} fewer. How many ${it} do they have together?`,2*x-d,trow(nm,tp([{l:x,w:x}]))+trow(nm2,tp([{l:'?',w:x-d,k:'tq'},{l:d,w:d,k:'gap'}]))+'<div class="bl">Together: ?</div>']},
+  ()=>{const t=R(N/2,N),a=R(lo,t/3|0),b=R(lo,t/3|0);return[`A shop had ${t} ${it}. It sold ${a} in the morning and ${b} in the afternoon. How many are left?`,t-a-b,tp([{l:a,w:a,k:'gone'},{l:b,w:b,k:'gone'},{l:'?',w:t-a-b,k:'tq'}])+brace(t)]}];
+ const pool=L===0?T:L===1?[...T,...M]:[...T.slice(1),...M,...C,...C];const[t,a,pic]=pick(pool)();
+ return{html:`<p class="ask">${t}</p><div class="td">${pic}</div><p class="ln">Answer: {0}</p>`,ans:[a]}}
+
+function colProb(a,b,op){const r=op==='+'?a+b:a-b,w=Math.max(...[a,b,r].map(n=>String(n).length)),D=n=>[...String(n).padStart(w,' ')].map(c=>c.trim()),places=[...Array(w)].map((_,k)=>w-1-k),rl=String(r).length;
+ let h=`<div class="col" style="grid-template-columns:1em repeat(${w},1.5em)" role="group" aria-label="${a} ${op} ${b} in columns">`;
+ if(op==='−')h+='<span></span>'+places.map(p=>`{${w+p}}`).join('');
+ h+='<span></span>'+D(a).map((c,k)=>`<span class="cg ta" data-p="${w-1-k}">${c}</span>`).join('');
+ h+=`<span class="cg">${op}</span>`+D(b).map(c=>`<span class="cg">${c}</span>`).join('');
+ if(op==='+')h+='<span class="ngl">new</span>'+places.map(p=>p>0?`{${w+p-1}}`:'<span></span>').join('');
+ h+='<span class="rule"></span><span></span>'+places.map(p=>`{${p}}`).join('')+'</div>';
+ const nS=op==='+'?w-1:w,ans=[...dg(r)].slice(0,w);while(ans.length<w)ans.push(0);for(let i=0;i<nS;i++)ans.push(0);
+ const len=ans.map((_,i)=>i<w?1:(op==='+'?1:2)),nxt={};for(let p=0;p<w-1;p++)nxt[p]=p+1;if(op==='+')for(let p=1;p<w;p++)nxt[w+p-1]=p;
+ return{html:h,ans,len,nxt,start:0,order:[...Array(w).keys()],scratch:[...Array(nS)].map((_,i)=>w+i),blankOk:[...Array(w).keys()].filter(p=>p>=rl),
+  after:op==='−'?(qe,val)=>qe.querySelectorAll('.ta').forEach(t=>t.classList.toggle('x',!!val[w+ +t.dataset.p])):null}}
+function liveChart(el,init,mode){let st;const reset=()=>{st=init.map(c=>c.map(k=>({k,gone:0,n:0})))};reset();
+ const live=c=>st[c].filter(d=>!d.gone).length,NM=['hundreds','tens','ones'];
+ const draw=()=>{el.innerHTML=`<div class="pvr pvh">${NM.map((n,c)=>`<span>${n} <b>${live(c)}</b></span>`).join('')}</div><div class="pvr">`+
+  st.map((col,c)=>`<div class="pvc">${col.map((d,i)=>`<button class="dk d${c}${d.k==='b'?' kb':''}${d.gone?' gone':''}${d.n?' nw':''}" data-c="${c}" data-i="${i}" aria-label="${PVN[c]}${d.gone?', taken away':''}">${PVN[c]}</button>`).join('')}</div>`).join('')+
+  '</div><div class="pvr pvf">'+[0,1,2].map(c=>`<span>${mode==='both'?`<button class="pb" data-a="plus" data-c="${c}">+ one ${PVN[c]}</button>`:''}${c<2?`<button class="pb" data-a="un" data-c="${c}" ${live(c)?'':'disabled'}>Unbundle →</button>`:''}${c>0?`<button class="pb" data-a="bu" data-c="${c}" ${live(c)>=10?'':'disabled'}>← Bundle 10</button>`:''}</span>`).join('')+
+  '</div><div class="pvt"><button class="pb" data-a="reset">Start over</button></div>';st.forEach(col=>col.forEach(d=>d.n=0))};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c,a=b.dataset.a;
+  if(b.classList.contains('dk')){if(mode==='add')return;const d=st[c][+b.dataset.i];d.gone=d.gone?0:1}
+  else if(a==='reset')reset();
+  else if(a==='plus')st[c].push({k:'b',gone:0,n:1});
+  else if(a==='un'){const i=st[c].findIndex(d=>!d.gone);if(i<0)return;st[c].splice(i,1);for(let j=0;j<10;j++)st[c+1].push({k:'a',gone:0,n:1})}
+  else if(a==='bu'){if(live(c)<10)return;let r=10;st[c]=st[c].filter(d=>{if(!d.gone&&r>0){r--;return false}return true});st[c-1].push({k:'a',gone:0,n:1})}
+  else return;draw()};draw()}
+const stepBox=(n,t,tips,body)=>`<section class="step"><h3 class="sh"><span>${n}</span>${t}</h3><ul class="tips">${tips.map(x=>`<li>${x}</li>`).join('')}</ul>${body}</section>`;
+const pvLive=(tips)=>stepBox(1,'Use the disks',tips,'<div class="pvx" role="group" aria-label="Place value chart you can change"></div>');
+const cols=(...ns)=>[2,1,0].map(p=>ns.flatMap((n,j)=>Array(dg(n)[p]).fill(j?'b':'a')));
+G.push(
+{id:'add-disks',sec:3,t:'Place Value Add',d:'Add with hundreds, tens and ones disks.',ic:[2,3],
+ how:'First add with the disks. Then write it in numbers.',
+ make(_,L){const[a,b]=addPair(L),c=colProb(a,b,'+');return{...c,html:`<p class="big" style="font-size:clamp(30px,8vw,44px)">${a} + ${b}</p>`+pvLive([`Plain disks show ${a}. Ringed disks show ${b}.`,'Got 10 or more in a column? Tap <b>← Bundle 10</b> to trade them for 1 disk in the next column.'])+
+ stepBox(2,'Write it in numbers',['Start with the <b>ones</b> on the right. Add them and write the answer in the box below.','Got 10 or more? Write only the ones digit, then put a <b>1</b> in the small <b>new</b> box under the next column. That is your bundle.','Then add the next column, and count the 1 in the new box too.'],c.html),hl:'Show me how',
+  hint:`<p>${addSteps(a,b)}</p>`,yay:`${a} + ${b} = ${a+b}.`,mount:q=>liveChart(q.querySelector('.pvx'),cols(a,b),'add')}}},
+{id:'make-ten',sec:3,t:'Make a Ten',d:'Break apart a number to make the next ten or hundred.',ic:[1,3],
+ how:'Fill in the number bond. Take just enough from the second number to make the next ten (on Challenge, the next hundred). Then add the rest.',
+ make(_,L){let a,b;const step=L===2?100:10;if(L===0){a=R(6,9);b=R(11-a,9)}else if(L===1){do a=R(13,89);while(a%10<4);b=R(10-a%10+1,10-a%10+60)}else{a=R(1,8)*100+R(80,98);b=R(100-a%100+5,100-a%100+90)}
+  const need=step-a%step,mid=a+need;return{html:`<p class="big">${a} + ${b}</p>`+bond(b,'{0}','{1}')+`<p class="ln">${a} + {2} = ${mid}</p><p class="ln">${mid} + ${b-need} = {3}</p>`,
+  ans:[need,b-need,need,a+b],hint:`<p>${a} needs ${need} more to make ${mid}. So break ${b} into ${need} and ${b-need}.</p>`,hl:'Give me a clue'}}},
+{id:'arrow-way',sec:3,t:'The Arrow Way',d:'Add hundreds, then tens, then ones with arrows.',ic:[1,4],
+ how:'Break the second number into hundreds, tens and ones. Hop along the arrows and write where you land each time.',
+ make(_,L){const sub=L===2&&Math.random()<.5,[a,b]=sub?subPair(1):addPair(L),parts=[Math.floor(b/100)*100,Math.floor(b/10)%10*10,b%10].filter(x=>x);
+  let s=a,h=`<div class="arrows"><span class="num">${a}</span>`;const ans=[];parts.forEach((p,i)=>{s+=sub?-p:p;h+=`<span class="ar"><small>${sub?'−':'+'}${p}</small>→</span>{${i}}`;ans.push(s)});
+  return{html:`<p class="big">${a} ${sub?'−':'+'} ${b}</p>`+h+'</div>',ans,yay:`${a} ${sub?'−':'+'} ${b} = ${s}.`}}},
+{id:'ten-more',sec:3,t:'10 More, 100 More',d:'Add or take away a ten or a hundred.',ic:[1,2],
+ how:'Only one place changes when you add or take away 10 or 100. Watch out when it crosses a new hundred!',
+ make(_,L){let a,o1,o2=0;const ok=v=>v>=0&&v<=999;
+  if(L===0){a=R(11,89);o1=pick([10,-10])}else if(L===1){a=R(110,889);o1=pick([10,-10,100,-100])}else{do{a=pick([R(190,199),R(900,909),R(100,109),R(290,299),R(491,509)]);o1=pick([10,-10]);o2=pick([100,-100])}while(!ok(a+o1)||!ok(a+o1+o2))}
+  const f=o=>o?` ${o>0?'+':'−'} ${Math.abs(o)}`:'';return{html:pvLive(['Tap <b>+ one</b> to add a disk. Tap a disk to take it away.','No disk to take away? Tap <b>Unbundle →</b> on the column to its left.'])+stepBox(2,'Write the answer',['Count the disks in each column of your chart, or work it out in your head.'],`<p class="big">${a}${f(o1)}${f(o2)} = {0}</p>`),ans:[a+o1+o2],mount:q=>liveChart(q.querySelector('.pvx'),cols(a),'both'),
+  hint:`<p>${o1>0?'Add':'Take away'} one ${Math.abs(o1)===10?'ten':'hundred'} disk${o2?`, then ${o2>0?'add':'take away'} one hundred disk`:''}.</p>`,hl:'Give me a clue'}}},
+{id:'sub-disks',sec:4,t:'Place Value Take Away',d:'Subtract with disks. Unbundle when you need to.',ic:[2,3],
+ how:'First take away with the disks. Then write it in numbers.',
+ make(_,L){const[a,b]=subPair(L),c=colProb(a,b,'−');return{...c,html:`<p class="big" style="font-size:clamp(30px,8vw,44px)">${a} − ${b}</p>`+pvLive([`Take away ${b}. Tap a disk to take it away (tap again to put it back).`,'Not enough disks in a column? Tap <b>Unbundle →</b> on the column to its left to trade 1 disk for 10.'])+
+ stepBox(2,'Write it in numbers',['Start with the <b>ones</b> on the right.','Top number too small? Borrow 1 from the column to its left. In that column\'s small box, write <b>1 less</b>.','In this column\'s small box, write <b>10 more</b>. For example, 2 becomes 12.','Then subtract each column, using the small box numbers when there are some.'],c.html),hl:'Show me how',
+  hint:`<p>${subSteps(a,b)}</p>`,yay:`${a} − ${b} = ${a-b}.`,mount:q=>liveChart(q.querySelector('.pvx'),cols(a),'sub')}}},
+{id:'count-up',sec:4,t:'Count Up on the Number Line',d:'Subtract by hopping up from the smaller number.',ic:[1,5],
+ how:'Start at the smaller number and hop to the next ten, then by tens or hundreds, then to the end. Add up your hops to get the answer.',
+ make(_,L){let a,b,st;do{if(L===0){a=R(30,99);b=a-R(5,25)}else if(L===1){a=R(100,200);b=R(40,99)}else{a=Math.random()<.5?R(3,9)*100:R(3,9)*100+R(1,40);b=R(101,a-60)}
+   st=[b];let s=b;const go=t=>{if(t>s&&t<a){st.push(t);s=t}};go(Math.ceil(s/10)*10);go(Math.ceil(s/100)*100);go(Math.floor(a/100)*100);go(Math.floor(a/10)*10);st.push(a)}while(st.length<3||st.length>5);
+  let h='<div class="nl">';st.forEach((v,i)=>{if(i)h+=`<span class="hp">{${i-1}}<i class="arc"></i></span>`;h+=`<span class="tk">${v}</span>`});
+  const hops=st.slice(1).map((v,i)=>v-st[i]);
+  return{html:`<p class="big">${a} − ${b}</p><p class="ask">Count up from ${b} to ${a}. How big is each hop?</p><div class="nlw">${h}</div></div><p class="ln">${a} − ${b} = {${hops.length}}</p>`,ans:[...hops,a-b],yay:`The hops add up to ${a-b}.`}}},
+{id:'tape-stories',sec:4,t:'Tape Diagram Stories',d:'Add and subtract word problems with a tape picture.',ic:[1,6],
+ how:'Read the story and look at the tape diagram. The ? shows what you need to find. Should you add or subtract?',
+ make:(_,L)=>story(L)});
+
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function words(n){const h=Math.floor(n/100),r=n%100,p=[];if(h)p.push(ONES[h]+' hundred');if(r||!h)p.push(r<20?ONES[r]:TENS[Math.floor(r/10)]+(r%10?'-'+ONES[r%10]:''));return p.join(' ')}
+const expd=n=>[Math.floor(n/100)*100,Math.floor(n/10)%10*10,n%10].filter(x=>x).join(' + ')||'0';
+const unitf=n=>{const[o,t,h]=dg(n);return[h&&`${h} hundred${h>1?'s':''}`,t&&`${t} ten${t>1?'s':''}`,o&&`${o} one${o>1?'s':''}`].filter(Boolean).join(' ')||'0 ones'};
+function n3(L,zero){let n;do{n=L===0?R(21,99)+(Math.random()<.5?R(1,9)*100:0):R(101,999)}while(!zero&&dg(n).includes(0)&&n>99);return n}
+
+/* ten frames */
+function tframes(a,b,sub){const n=sub?a:a+b,F=n>10?2:1;let s='<div class="tfs" aria-hidden="true">';for(let f=0;f<F;f++){s+='<div class="tf">';for(let c=0;c<10;c++){const k=f*10+c,cl=sub?(k<a-b?'a':k<a?'a x':''):(k<a?'a':k<a+b?'b':'');s+=`<i class="${cl}"></i>`}s+='</div>'}return s+'</div>'}
+
+/* clock */
+function clock(h,m,o={}){const ha=o.cum?o.cum/2:((h%12)+m/60)*30,ma=o.cum?o.cum*6:m*6;let s=`<svg class="clk" viewBox="0 0 200 200" role="img" aria-label="${o.live?'Clock you can set':'A clock'}"><circle cx="100" cy="100" r="94" class="cf"/>`;
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?84:77;s+=`<line class="tick${i%5?'':' big'}" x1="${(100+r1*Math.sin(a)).toFixed(1)}" y1="${(100-r1*Math.cos(a)).toFixed(1)}" x2="${(100+90*Math.sin(a)).toFixed(1)}" y2="${(100-90*Math.cos(a)).toFixed(1)}"/>`}
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${(100+63*Math.sin(a)).toFixed(1)}" y="${(100-63*Math.cos(a)+7).toFixed(1)}" text-anchor="middle">${i}</text>`}
+ return s+`<line class="hh" x1="100" y1="100" x2="100" y2="55" style="transform:rotate(${ha}deg)"/><line class="mh" x1="100" y1="100" x2="100" y2="28" style="transform:rotate(${ma}deg)"/><circle cx="100" cy="100" r="6" class="cc"/></svg>`}
+const tstr=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+const SCENES=[['eating breakfast',6,9,'a.m.'],['walking to school',7,8,'a.m.'],['eating lunch',11,12,'a.m.'],['playing after school',3,5,'p.m.'],['eating dinner',5,7,'p.m.'],['reading before bed',7,8,'p.m.'],['sleeping at night',9,11,'p.m.'],['at recess',10,11,'a.m.']];
+
+/* shapes */
+const SHN=['triangle','quadrilateral','pentagon','hexagon'];
+function poly(n,irr){const base=R(0,359),pts=[...Array(n)].map((_,i)=>{const a=(base+i*360/n+(irr?R(-17,17):0))*Math.PI/180,r=irr?R(52,86):80;return(100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1)});
+ return`<svg class="shp" viewBox="0 0 200 200" role="img" aria-label="A shape"><polygon class="pg" points="${pts.join(' ')}"/></svg>`}
+const cube=`<svg class="shp" viewBox="0 0 200 200" role="img" aria-label="A cube"><polygon class="pg" points="50,75 120,75 120,165 50,165"/><polygon class="pg f2" points="50,75 85,40 155,40 120,75"/><polygon class="pg f3" points="120,75 155,40 155,130 120,165"/></svg>`;
+function partsSvg(kind,fr,live){let s='<svg class="shp parts" viewBox="0 0 220 220" role="img" aria-label="A shape split into parts">';
+ if(kind==='rect'){let x=10;fr.forEach((f,i)=>{const w=200*f;s+=`<rect class="pt" data-i="${i}" x="${x.toFixed(1)}" y="40" width="${w.toFixed(1)}" height="140"/>`;x+=w})}
+ else if(kind==='grid'){[[10,40],[110,40],[10,110],[110,110]].forEach(([x,y],i)=>s+=`<rect class="pt" data-i="${i}" x="${x}" y="${y}" width="100" height="70"/>`)}
+ else{let a0=-90;const P=a=>[(110+95*Math.cos(a*Math.PI/180)).toFixed(1),(110+95*Math.sin(a*Math.PI/180)).toFixed(1)];
+  if(fr.length===1)s+='<circle class="pt" data-i="0" cx="110" cy="110" r="95"/>';else fr.forEach((f,i)=>{const a1=a0+f*360,[x0,y0]=P(a0),[x1,y1]=P(a1);s+=`<path class="pt" data-i="${i}" d="M110 110L${x0} ${y0}A95 95 0 ${f>.5?1:0} 1 ${x1} ${y1}Z"/>`;a0=a1})}
+ return s+'</svg>'}
+const FR=['','whole','half','third','fourth'],FRS=['','wholes','halves','thirds','fourths'];
+
+/* money */
+const an=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
+const bill=v=>`<span class="bill">$${v}</span>`;
+function stopsUp(b,a){const st=[b];let s=b;const go=t=>{if(t>s&&t<a){st.push(t);s=t}};go(Math.ceil(s/10)*10);go(Math.floor(a/10)*10);st.push(a);return st}
+
+/* picture graph */
+const PGS=[['Fruit in the basket',[['Apples','#e0453a'],['Bananas','#e9b400'],['Plums','#7a52cc'],['Pears','#6ea83a']],'fruits'],['Pets in our class',[['Dogs','#a0663a'],['Cats','#e98a2c'],['Fish','#2d8fd5'],['Birds','#d6457b']],'pets'],['Toys in the bin',[['Balls','#e0453a'],['Cars','#3d6ee8'],['Blocks','#2f9e55'],['Dolls','#e9b400']],'toys']];
+
+G.push(
+{id:'quick-facts',sec:3,t:'Quick Facts',d:'Add and subtract within 20, fast and fun.',ic:[2,5],
+ how:'Make a ten to help! Tap "Show me a picture" to see ten frames.',
+ make(_,L){const sub=Math.random()<.5;let a,b;
+  if(L===0){if(sub){a=R(3,10);b=R(1,a)}else{a=R(1,9);b=R(1,10-a)}}else{if(sub){a=R(11,18);b=R(a-9,9)}else{a=R(2,9);b=R(11-a,9)}}
+  if(L===2){if(sub)return{html:`<p class="big">${a} − {0} = ${a-b}</p>`,ans:[b],hint:tframes(a,b,true)};return{html:`<p class="big">${a} + {0} = ${a+b}</p>`,ans:[b],hint:tframes(a,b,false)}}
+  return{html:`<p class="big">${a} ${sub?'−':'+'} ${b} = {0}</p>`,ans:[sub?a-b:a+b],hint:tframes(a,b,sub)+(!sub&&a+b>10?`<p>${a} + ${10-a} = 10, then 10 + ${a+b-10} = ${a+b}</p>`:sub&&a>10?`<p>${a} − ${a-10} = 10, then 10 − ${b-(a-10)} = ${a-b}</p>`:'')}}},
+{id:'pv-forms',sec:5,t:'Number Forms',d:'Expanded form, unit form and number words.',ic:[1,3],
+ how:'The same number can be written lots of ways: 346 = 300 + 40 + 6 = 3 hundreds 4 tens 6 ones = three hundred forty-six.',
+ make(_,L){const n=n3(L,L>0),[o,t,h]=dg(n),ty=R(0,L===0?2:L===1?4:5);
+  if(ty===0)return{html:`<p class="big">${n}</p><p class="ln">{0} hundreds {1} tens {2} ones</p>`,ans:[h,t,o]};
+  if(ty===1)return{html:`<p class="ln">${expd(n)}</p><p class="ln">= {0}</p>`,ans:[n]};
+  if(ty===2){const p=[h*100,t*10,o].filter(x=>x);return{html:`<p class="big">${n}</p><p class="ln">= ${p.map((_,i)=>`{${i}}`).join(' + ')}</p>`,ans:p}}
+  if(ty===3)return{html:`<p class="ask">${words(n)}</p><p class="ln">= {0}</p>`,ans:[n],hint:`<p>${unitf(n)}</p>`};
+  if(ty===4)return{html:`<p class="ln">${unitf(n)}</p><p class="ln">= {0}</p>`,ans:[n]};
+  const k=R(0,2),txt=k===0?`${Math.floor(n/10)} tens ${o} ones`:k===1?`${o} ones ${h} hundreds ${t} tens`:`${h} hundreds ${t*10+o} ones`;
+  return{html:`<p class="ln">${txt}</p><p class="ln">= {0}</p>`,ans:[n],hint:`<p>Careful! ${k===0?'10 tens make 1 hundred.':k===1?'The units are mixed up. Put the hundreds first.':'10 ones make 1 ten.'}</p>`,hl:'Give me a clue'}}},
+{id:'compare',sec:5,t:'Compare Numbers',d:'Pick <, > or = to compare.',ic:[2,2],
+ how:'Compare the hundreds first, then the tens, then the ones. The open side of < or > faces the bigger number.',
+ make(_,L){let A=n3(L,true),B;const r=Math.random();const[o0,t0,h0]=dg(A);B=r<.18?A:L===2&&r<.6?(h0*100+o0*10+t0===A?A+10:h0*100+o0*10+t0):A+pick([1,-1,10,-10,100,-100,R(-50,50)]);if(B<1||B>999)B=A;
+  const f=(n,s)=>L===0?String(n):L===1?(s?pick([expd(n),unitf(n)]):String(n)):pick([expd(n),unitf(n),`${Math.floor(n/10)} tens ${n%10} ones`,String(n)]),sA=Math.random()<.5;
+  const ch=['<','=','>'],right=A<B?0:A===B?1:2,REL=['less than','equal to','greater than'];
+  return{html:`<p class="ln cmp"><span>${f(A,sA)}</span><span class="cq">?</span><span>${f(B,!sA)}</span></p>`,choices:ch,right,yay:`${A} is ${REL[right]} ${B}.`}}},
+{id:'bills-coins',sec:6,t:'Bills and Coins',d:'Count dollars and cents together.',ic:[2,3],
+ how:'Count the bills first, biggest to smallest. Then count the coins. 100¢ makes 1 dollar!',
+ make(_,L){const bills=[],coins=[];const nb={1:[R(0,3),R(0,1),R(0,1),0],2:[R(0,4),R(0,1),R(0,2),R(0,1)]};const[c1,c5,c10,c20]=L===0?[R(1,4),R(0,2),R(0,2),R(0,1)]:nb[L];
+  [[20,c20],[10,c10],[5,c5],[1,c1]].forEach(([v,c])=>{for(let i=0;i<c;i++)bills.push(v)});if(!bills.length)bills.push(5);
+  if(L>0){const sets=L===1?[[25,R(0,3)],[10,R(0,4)],[5,R(0,2)],[1,R(0,4)]]:[[25,R(2,4)],[10,R(2,5)],[5,R(1,3)],[1,R(1,4)]];sets.forEach(([v,c])=>{for(let i=0;i<c;i++)coins.push(v)});if(L===1&&coins.reduce((x,y)=>x+y,0)>99)coins.length=2}
+  if(L===2)shuffle(coins);const cents=coins.reduce((x,y)=>x+y,0),dol=bills.reduce((x,y)=>x+y,0)+Math.floor(cents/100);
+  const html=`<div class="coins">${bills.map(bill).join('')}${coins.map(v=>`<span class="coin c${v}">${v}¢</span>`).join('')}</div>`+(L===0?`<p class="ln">$ {0}</p>`:`<p class="ln">$ {0} and {1}¢</p>`);
+  return{html,ans:L===0?[dol]:[dol,cents%100],yay:`That is $${dol}${L?` and ${cents%100}¢`:''}.`,hint:L===2&&cents>=100?`<p>The coins make ${cents}¢. That is 1 dollar and ${cents-100}¢.</p>`:''}}},
+{id:'make-change',sec:6,t:'Make Change',d:'Pay with $1. How much change do you get?',ic:[1,4],
+ how:'$1 is 100¢. Count up from the price to 100 to find the change.',
+ make(_,L){const items=['eraser','pencil','sticker','yo-yo','ball','toy car','bookmark','apple'];let p,txt;
+  if(L===0){p=R(1,9)*10;txt=`${cap(an(pick(items)))} costs ${p}¢.`}else if(L===1){p=R(11,95);txt=`${cap(an(pick(items)))} costs ${p}¢.`}else{const a=R(15,50),b=R(10,90-a),[i1,i2]=shuffle([...items]);p=a+b;txt=`You buy ${an(i1)} for ${a}¢ and ${an(i2)} for ${b}¢.`}
+  const st=stopsUp(p,100);let h='<div class="nl">';st.forEach((v,i)=>{if(i)h+=`<span class="hp"><b class="hl">+${v-st[i-1]}</b><i class="arc"></i></span>`;h+=`<span class="tk">${v}</span>`});
+  return{html:`${bill(1)}<p class="ask">${txt} You pay with a $1 bill. How much change do you get?</p><p class="ln">Change: {0}¢</p>`,ans:[100-p],hint:`<div class="nlw">${h}</div></div>`,yay:`${p}¢ + ${100-p}¢ = 100¢.`}}},
+{id:'picture-graph',sec:7,t:'Picture Graphs',d:'Read a picture graph and answer questions.',ic:[3,4],
+ how:'Count the pictures in each row. Check the key to see what each picture stands for.',
+ make(_,L){const[ti,cats,unit]=pick(PGS),k=L===2?2:1,n=L===0?3:4,cs=cats.slice(0,n),v=cs.map(()=>k*R(1,L===0?6:8));
+  const rows=cs.map(([nm,c],i)=>`<div class="pgr"><span class="pgl">${nm}</span><span class="pgi">${`<i class="pic" style="--pc:${c}"></i>`.repeat(v[i]/k)}</span></div>`).join('');
+  const g=`<div class="pgx"><b class="pgt">${ti}</b>${rows}<p class="key">Key: <i class="pic" style="--pc:var(--mut)"></i> = ${k} ${k>1?unit:unit.replace(/s$/,'')}</p></div>`;
+  const[i,j]=shuffle([...Array(n).keys()]);const big=v[i]>=v[j]?i:j,sm=big===i?j:i;
+  const Q=[[`How many ${cs[i][0]}?`,v[i]],[`How many ${cs[i][0]} and ${cs[j][0]} together?`,v[i]+v[j]]];
+  if(L>0)Q.push([`How many more ${cs[big][0]} than ${cs[sm][0]}?`,v[big]-v[sm]],[`How many ${unit} in all?`,v.reduce((x,y)=>x+y,0)],[`How many fewer ${cs[sm][0]} than ${cs[big][0]}?`,v[big]-v[sm]]);
+  const[q,a]=pick(Q);return{html:g+`<p class="ask">${q}</p><p class="ln">{0}</p>`,ans:[a]}}},
+{id:'read-clock',sec:8,t:'Read the Clock',d:'What time does the clock show?',ic:[3,3],
+ how:'The short hand shows the hour. The long hand shows the minutes: count by 5s from the 12.',
+ make(_,L){const h=R(1,12),m=L===0?pick([0,30]):5*R(0,11);
+  if(L===2){if(Math.random()<.5){const[sc,lo,hi,ap]=pick(SCENES),hh=R(lo,hi),mm=5*R(0,11),ch=shuffle([`${tstr(hh,mm)} a.m.`,`${tstr(hh,mm)} p.m.`]);return{html:clock(hh,mm)+`<p class="ask">Sam is ${sc}. What time is it?</p>`,choices:ch,right:ch.indexOf(`${tstr(hh,mm)} ${ap}`),yay:`People are usually ${sc} in the ${ap==='a.m.'?'morning':ap==='p.m.'&&hh>=5?'evening':'afternoon'}.`}}
+   const mm=pick([15,30,45]),nx=h%12+1,lab=mm===15?`quarter past ${h}`:mm===30?`half past ${h}`:`quarter to ${nx}`,wr=[`quarter past ${h}`,`half past ${h}`,`quarter to ${nx}`,`quarter to ${h}`],ch=shuffle([...new Set(wr)]);
+   return{html:clock(h,mm)+'<p class="ask">What time is it?</p>',choices:ch,right:ch.indexOf(lab),yay:`It is ${tstr(h,mm)}.`}}
+  return{html:clock(h,m)+'<p class="big">{0} : {1}</p>',ans:[h,m],len:[2,2],nxt:{0:1},yay:`It is ${tstr(h,m)}.`,hint:`<p>The minute hand points to the ${m?m/5:12}. Count by 5s: ${m?[...Array(m/5)].map((_,i)=>5*(i+1)).join(', '):'0'}.</p>`}}},
+{id:'set-clock',sec:8,t:'Set the Clock',d:'Move the hands to show the time.',ic:[2,2],
+ how:'Use the buttons to move the hands. Watch the short hand move a little as the minutes go by!',
+ make(_,L){const h=R(1,12),m=L===0?pick([0,30]):5*R(0,11);let start=0,tgt=(h%12)*60+m,txt=`Show <b>${tstr(h,m)}</b>`;
+  if(L===2){const add=pick([15,20,30,45,60,90]);const s=(tgt-add+720)%720,sh=Math.floor(s/60)||12,sm=s%60;start=s;txt=`It is ${tstr(sh,sm)}. Show the time <b>${add>=60?(add===60?'1 hour':'1 hour 30 minutes'):add+' minutes'}</b> later.`}
+  return{html:`<p class="ask">${txt}</p><div class="clkw"></div>`,yay:`That is ${tstr(h,m)}!`,
+  custom(q,c,win,oops){let t=start;const w=q.querySelector('.clkw'),draw=()=>{w.innerHTML=clock(0,0,{cum:t||.0001,live:1})};draw();
+   c.innerHTML=`<div class="setb"><button class="soft" data-d="-60">− hour</button><button class="soft" data-d="60">+ hour</button><button class="soft" data-d="-5">− 5 min</button><button class="soft" data-d="5">+ 5 min</button></div><div class="tools"><button class="go" data-a="check">Check</button></div>`;
+   c.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){t+=+b.dataset.d;const hs=w.querySelector('.hh'),ms=w.querySelector('.mh');hs.style.transform=`rotate(${t/2}deg)`;ms.style.transform=`rotate(${t*6}deg)`;return}
+    if(b.dataset.a==='check'){const v=((t%720)+720)%720;if(v===tgt)return win();const vm=v%60,vh=Math.floor(v/60)||12;oops(vm!==tgt%60?`The minute hand is not right yet. It shows ${tstr(vh,vm)}.`:`Minutes look good! Now check the hour hand.`)}}}}}},
+{id:'name-shape',sec:9,t:'Name That Shape',d:'Triangles, quadrilaterals, pentagons, hexagons and cubes.',ic:[3,3],
+ how:'Count the sides (straight lines) and the angles (corners). Tri means 3, quad means 4, pent means 5 and hex means 6.',
+ make(_,L){const n=R(3,6),nm=SHN[n-3];
+  if(L===2&&Math.random()<.4){const[q,a]=pick([['faces (flat sides)',6],['edges (where faces meet)',12],['corners',8]]);return{html:cube+`<p class="ask">A cube has how many ${q}?</p><p class="ln">{0}</p>`,ans:[a],hint:'<p>Some faces, edges and corners are hiding on the back!</p>',hl:'Give me a clue'}}
+  if(L===2)return{html:`<p class="ask">I have ${n} sides and ${n} angles. What am I?</p>`,choices:SHN,right:n-3,yay:`A ${nm} has ${n} sides.`};
+  if(L===1&&Math.random()<.5){const w=pick(['sides','angles']);return{html:poly(n,true)+`<p class="ask">How many ${w}?</p><p class="ln">{0}</p>`,ans:[n],yay:`It is a ${nm}.`}}
+  return{html:poly(n,L>0)+'<p class="ask">What shape is this?</p>',choices:SHN,right:n-3,yay:`It has ${n} sides.`}}},
+{id:'equal-parts',sec:9,t:'Equal Parts',d:'Halves, thirds and fourths of shapes.',ic:[2,2],
+ how:'Equal parts are exactly the same size. 2 equal parts are halves, 3 are thirds and 4 are fourths.',
+ make(_,L){const n=R(2,4),kind=n===4&&Math.random()<.35?'grid':pick(['rect','circle']);
+  if(L===0){const eq=Math.random()<.5;let fr=Array(n).fill(1/n);if(!eq){let w;do{w=[...Array(n)].map(()=>R(2,9))}while(Math.max(...w)-Math.min(...w)<3);const s=w.reduce((x,y)=>x+y,0);fr=w.map(x=>x/s)}
+   return{html:partsSvg(kind==='grid'&&!eq?'rect':kind,fr)+'<p class="ask">Is this shape split into equal parts?</p>',choices:['Yes, equal','No, not equal'],right:eq?0:1,yay:eq?`These are ${n} equal parts: ${FRS[n]}.`:'Some parts are bigger than others.'}}
+  if(L===1){const ch=['half','third','fourth'];return{html:partsSvg(kind,Array(n).fill(1/n))+'<p class="ask">Each part is one…</p>',choices:ch,right:n-2,yay:`${n} ${FRS[n]} make one whole.`}}
+  const k=R(1,n);return{html:`<p class="ask">Tap to color <b>${k} ${k>1?FRS[n]:FR[n]}</b>.</p>`+partsSvg(kind,Array(n).fill(1/n),true),yay:`${k} ${k>1?FRS[n]:FR[n]} colored, ${n-k} ${n-k===1?FR[n]:FRS[n]} not colored.`,
+  custom(q,c,win,oops){const ps=[...q.querySelectorAll('.pt')];ps.forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','button');p.onclick=()=>p.classList.toggle('on');p.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();p.classList.toggle('on')}}});
+   c.innerHTML='<div class="tools"><button class="go" data-a="check">Check</button></div>';c.onclick=e=>{if(!e.target.closest('[data-a=check]'))return;const on=ps.filter(p=>p.classList.contains('on')).length;if(on===k)win();else oops(`You colored ${on}. We need ${k}.`)}}}}});
+
 const app=$('#app'),opt={};let cur=null,Q=null,lvl=0;
 function say(t,c){const f=$('#fb');if(!f)return;f.textContent=t;f.className='fb';void f.offsetWidth;f.className='fb '+(c||'')}
 function icon(g){const[r,c]=g.ic;return`<span class="ic" style="grid-template-columns:repeat(${c},9px)" aria-hidden="true">${'<i></i>'.repeat(r*c)}</span>`}
 function home(){cur=null;document.title='Math playground';
  const on=new Set([[1,2],[1,3],[1,4],[1,5],[2,2],[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[3,5]].map(a=>a.join()));let b='';
  for(let i=0;i<5;i++)for(let j=0;j<8;j++)b+=on.has(i+','+j)?`<i class="on" style="animation-delay:${(i*4+j)*40}ms"></i>`:'<i></i>';
- app.innerHTML=`<section class="hero"><div class="wrap"><div><h1>Math playground</h1><p>Arrays, skip counting and times tables 1 to 12. Pick any game, then pick a level: Easy, Medium or Challenge. Each game makes a new puzzle every time, so you can play again and again.</p></div>
+ app.innerHTML=`<section class="hero"><div class="wrap"><div><h1>Math playground</h1><p>Adding and subtracting, place value, money, time, shapes, arrays, skip counting and more. Pick any game, then pick a level: Easy, Medium or Challenge. Each game makes a new puzzle every time, so you can play again and again.</p></div>
  <div class="board" role="img" aria-label="A pegboard showing 3 rows of 4">${b}<span class="lab">3 rows of 4 = 12</span></div></div></section>`+
- SEC.map((s,i)=>`<section class="sec" style="--k:${s.c}"><div class="wrap"><h2>${s.n}</h2><p>${s.d}</p><div class="cards">${G.filter(g=>g.sec===i).map(g=>`<a class="cd" href="#${g.id}">${icon(g)}<div><b>${g.t}</b><span>${g.d}</span></div></a>`).join('')}</div></div></section>`).join('')+
+ ORDER.map(i=>[SEC[i],i]).map(([s,i])=>`<section class="sec" style="--k:${s.c}"><div class="wrap"><h2>${s.n}</h2><p>${s.d}</p><div class="cards">${G.filter(g=>g.sec===i).map(g=>`<a class="cd" href="#${g.id}">${icon(g)}<div><b>${g.t}</b><span>${g.d}</span></div></a>`).join('')}</div></div></section>`).join('')+
  `<footer><div class="wrap">No scores, no sign-in, nothing saved. Just play.</div></footer>`}
 function open(g){cur=g;document.title=g.t+' · Math playground';const S=SEC[g.sec];
  app.innerHTML=`<div class="game wrap" style="--k:${S.c}"><nav class="top"><a class="back" href="#">← All games</a><span class="tag">${S.n}</span></nav><h1>${g.t}</h1><p class="how">${g.how}</p><div class="lv" role="group" aria-label="Level"></div>${g.opts?'<div class="chips" role="group"></div>':''}<div class="play"><div class="q" id="q"></div><div><div class="fb" id="fb" aria-live="polite"></div><div id="ctl"></div></div></div></div>`;
@@ -272,7 +582,11 @@ function levels(){const el=$('.lv');el.innerHTML=LV.map((n,i)=>`<button aria-pre
 function chips(){const g=cur,o=g.opts,v=opt[g.id]??o.def,el=$('.chips');
  el.setAttribute('aria-label',o.lab);el.innerHTML=`<small>${o.lab}:</small>`+o.list.map(x=>`<button class="chip" aria-pressed="${x===v}" data-v="${x}">${x}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const x=b.dataset.v;opt[g.id]=isNaN(x)?x:+x;chips();next()}}
-function next(){const g=cur,q=Q=g.make(opt[g.id]??g.opts?.def,lvl),qe=$('#q'),ce=$('#ctl');say('');
+const HIST={},sig=q=>q.html.replace(/<svg[\s\S]*?<\/svg>/g,'#').replace(/style="[^"]*"/g,'')+'|'+(q.ans||[]).join(',')+'|'+(q.choices?q.choices[q.right]:'');
+function fresh(g){const o=opt[g.id]??g.opts?.def,key=g.id+'/'+o+'/'+lvl,h=HIST[key]||(HIST[key]=[]);let q,s;
+ for(let i=0;i<30;i++){q=g.make(o,lvl);s=sig(q);if(!h.includes(s))break}
+ h.push(s);if(h.length>5)h.shift();return q}
+function next(){const g=cur,q=Q=fresh(g),qe=$('#q'),ce=$('#ctl');say('');
  qe.innerHTML=q.html.replace(/\{(\d+)\}/g,(m,i)=>`<button class="slot" data-i="${i}" aria-label="Answer box ${+i+1}"></button>`)+(q.hint?'<div class="hint" hidden></div>':'');
  ce.innerHTML='';ce.onclick=null;if(q.mount)q.mount(qe);
  if(q.ans)numMode(qe,ce,q);else if(q.choices)choiceMode(qe,ce,q);else q.custom(qe,ce,()=>win(q),m=>say(m,'no'))}
@@ -280,21 +594,26 @@ function win(q){say(pick(CHEER)+(q.yay?' '+q.yay:''),'yay');if(q.onwin)q.onwin($
 function finish(){const ce=$('#ctl');ce.querySelectorAll('.pad,.tools').forEach(e=>e.remove());ce.querySelectorAll('.ch').forEach(b=>b.disabled=true);
  const b=document.createElement('button');b.className='nextb';b.textContent='Next one →';b.onclick=next;ce.append(b);
  if(matchMedia('(pointer:fine)').matches)b.focus({preventScroll:true})}
-function numMode(qe,ce,q){const sl=[...qe.querySelectorAll('.slot')],val=sl.map(()=>'');let act=0,miss=0;
- const done=i=>sl[i].classList.contains('ok');
- const setA=i=>{act=i;sl.forEach((s,j)=>s.classList.toggle('on',j===i))};setA(0);
- sl.forEach((s,i)=>s.onclick=()=>{if(!done(i))setA(i)});
+function numMode(qe,ce,q){const sl=[...qe.querySelectorAll('.slot')].sort((x,y)=>x.dataset.i-y.dataset.i),val=sl.map(()=>''),sc=new Set(q.scratch||[]),bk=new Set(q.blankOk||[]),ord=q.order||sl.map((_,i)=>i);let act=0,miss=0;
+ sc.forEach(i=>sl[i]&&sl[i].classList.add('sc'));
+ const done=i=>sl[i].classList.contains('ok')||sc.has(i)||(bk.has(i)&&val[i]==='');
+ const firstLeft=()=>{const i=ord.find(j=>!sl[j].classList.contains('ok')&&!sc.has(j)&&!(bk.has(j)&&val[j]===''));return i===undefined?ord.find(j=>!done(j))??-1:i};
+ const setA=i=>{act=i;sl.forEach((s,j)=>s.classList.toggle('on',j===i))};setA(q.start??ord[0]);
+ sl.forEach((s,i)=>s.onclick=()=>{if(!sl[i].classList.contains('ok'))setA(i)});
  ce.innerHTML='<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(d=>`<button data-k="${d}">${d}</button>`).join('')+'<button data-k="del" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="ck">Check</button></div>'+
-  `<div class="tools">${q.hint?'<button class="soft" data-k="hint">Show me a picture</button>':''}</div>`;
+  `<div class="tools">${q.hint?`<button class="soft" data-k="hint">${q.hl||'Show me a picture'}</button>`:''}</div>`;
  const key=k=>{if(k==='ok')return check();if(k==='hint'){const h=qe.querySelector('.hint');h.innerHTML=q.hint;h.hidden=!h.hidden;return}if(k==='show')return show();
-  if(act<0||done(act))return;if(k==='del')val[act]=val[act].slice(0,-1);else if(val[act].length<4)val[act]+=k;sl[act].textContent=val[act]};
- const show=()=>{sl.forEach((s,i)=>{if(!done(i)){s.textContent=q.ans[i];s.classList.add('shown')}});sl.forEach(s=>s.classList.remove('on'));say('Here is the answer. Try the next one!','hm');finish()};
+  if(act<0||sl[act].classList.contains('ok'))return;const mx=(q.len&&q.len[act])||4;
+  if(k==='del')val[act]=val[act].slice(0,-1);else if(val[act].length<mx)val[act]+=k;sl[act].textContent=val[act];
+  if(q.after)q.after(qe,val);
+  if(k!=='del'&&val[act].length>=mx&&q.nxt&&q.nxt[act]!==undefined){const n=q.nxt[act];if(!sl[n].classList.contains('ok'))setA(n)}};
+ const show=()=>{sl.forEach((s,i)=>{if(!sc.has(i)&&!s.classList.contains('ok')&&!(bk.has(i)&&!q.ans[i])){s.textContent=q.ans[i];s.classList.add('shown')}});sl.forEach(s=>s.classList.remove('on'));say('Here is the answer. Try the next one!','hm');finish()};
  function check(){let any=false,wrong=false;
-  sl.forEach((s,i)=>{if(done(i)||val[i]==='')return;any=true;if(+val[i]===q.ans[i]){s.classList.add('ok');s.classList.remove('on')}else{wrong=true;val[i]='';s.classList.add('bad');setTimeout(()=>{s.classList.remove('bad');s.textContent=val[i]},450)}});
+  sl.forEach((s,i)=>{if(sc.has(i)||s.classList.contains('ok')||val[i]==='')return;any=true;if(+val[i]===q.ans[i]){s.classList.add('ok');s.classList.remove('on')}else{wrong=true;val[i]='';s.classList.add('bad');setTimeout(()=>{s.classList.remove('bad');s.textContent=val[i]},450)}});
   if(!any)return say('Tap some numbers first.','hm');
-  const left=sl.findIndex((s,i)=>!done(i));if(left<0)return win(q);
+  const left=firstLeft();if(sl.every((_,i)=>done(i)))return win(q);
   if(wrong){say(pick(OOPS),'no');if(++miss===2&&!ce.querySelector('[data-k=show]'))ce.querySelector('.tools').insertAdjacentHTML('beforeend','<button class="soft" data-k="show">Show me the answer</button>')}
-  else say('Yes! Now the next box.','ok');setA(left)}
+  else say('Yes! Now the next box.','ok');if(left>=0)setA(left)}
  ce.onclick=e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)};Q.key=key}
 function choiceMode(qe,ce,q){ce.innerHTML=`<div class="choices">${q.choices.map((c,i)=>`<button class="ch" data-i="${i}">${c}</button>`).join('')}</div>`;
  ce.onclick=e=>{const b=e.target.closest('.ch');if(!b||b.disabled)return;if(+b.dataset.i===q.right){b.classList.add('ok');win(q)}else{b.classList.add('no','bad');b.disabled=true;say(pick(OOPS),'no')}}}
