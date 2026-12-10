@@ -163,6 +163,13 @@ footer{padding:36px 0 48px;color:var(--mut);font-size:15px}
 .step+.step{border-top:2px dashed var(--line);padding-top:16px}
 .sh{display:flex;align-items:center;gap:10px;font-size:22px;color:var(--k);justify-self:start}
 .sh span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--k);color:#fff;font-size:18px}
+.tipd{justify-self:stretch;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.tipd summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;cursor:pointer;font:600 16px Fredoka,sans-serif;color:var(--k);list-style:none;user-select:none;-webkit-user-select:none}
+.tipd summary::-webkit-details-marker{display:none}
+.tipd summary::before{content:'';width:8px;height:8px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+.tipd[open] summary::before{transform:rotate(45deg)}
+.how{max-width:40em;margin:8px 0 12px;background:var(--card)}.how p{margin:0;padding:0 14px 12px}
+.tipd .tips{padding:0 14px 12px 2.2em}
 .tips{margin:0;padding:0 0 0 1.2em;text-align:left;justify-self:stretch;font-size:16px;line-height:1.45;color:var(--mut);display:grid;gap:4px}
 .tips b{color:var(--ink)}
 .tfs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -194,6 +201,12 @@ footer{padding:36px 0 48px;color:var(--mut);font-size:15px}
 .pgl{font-size:15px}.pgi{display:flex;flex-wrap:wrap;gap:4px}
 .pic{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--pc);box-shadow:inset 0 -2px 0 #0003;vertical-align:middle}
 .key{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.geo{width:min(82vw,300px);height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gd{fill:var(--mut)}.gd.on{fill:var(--k)}.gh{fill:transparent;cursor:pointer}
+.gl{fill:none;stroke:var(--k);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.gl.cl{fill:color-mix(in srgb,var(--k) 22%,transparent)}
+.cut{width:min(88vw,360px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.cr{fill:color-mix(in srgb,var(--k) 12%,var(--card));stroke:var(--ink);stroke-width:4}
+.cl{stroke:var(--k);stroke-width:5;stroke-linecap:round}.cp{stroke:var(--k);stroke-width:4;stroke-dasharray:8 6;opacity:.7}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 @media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(8,1fr)}.q{border-radius:20px}.cd{min-height:84px}}
@@ -407,15 +420,16 @@ function liveChart(el,init,mode){let st;const reset=()=>{st=init.map(c=>c.map(k=
   else if(a==='un'){const i=st[c].findIndex(d=>!d.gone);if(i<0)return;st[c].splice(i,1);for(let j=0;j<10;j++)st[c+1].push({k:'a',gone:0,n:1})}
   else if(a==='bu'){if(live(c)<10)return;let r=10;st[c]=st[c].filter(d=>{if(!d.gone&&r>0){r--;return false}return true});st[c-1].push({k:'a',gone:0,n:1})}
   else return;draw()};draw()}
-const stepBox=(n,t,tips,body)=>`<section class="step"><h3 class="sh"><span>${n}</span>${t}</h3><ul class="tips">${tips.map(x=>`<li>${x}</li>`).join('')}</ul>${body}</section>`;
+const TIPS={};addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('tipd'))TIPS[d.dataset.s]=d.open},true);
+const stepBox=(n,t,tips,body)=>`<section class="step"><h3 class="sh"><span>${n}</span>${t}</h3><details class="tipd" data-s="${n}"${TIPS[n]?' open':''}><summary>How to do it</summary><ul class="tips">${tips.map(x=>`<li>${x}</li>`).join('')}</ul></details>${body}</section>`;
 const pvLive=(tips)=>stepBox(1,'Use the disks',tips,'<div class="pvx" role="group" aria-label="Place value chart you can change"></div>');
 const cols=(...ns)=>[2,1,0].map(p=>ns.flatMap((n,j)=>Array(dg(n)[p]).fill(j?'b':'a')));
 G.push(
 {id:'add-disks',sec:3,t:'Place Value Add',d:'Add with hundreds, tens and ones disks.',ic:[2,3],
  how:'First add with the disks. Then write it in numbers.',
- make(_,L){const[a,b]=addPair(L),c=colProb(a,b,'+');return{...c,html:`<p class="big" style="font-size:clamp(30px,8vw,44px)">${a} + ${b}</p>`+pvLive([`Plain disks show ${a}. Ringed disks show ${b}.`,'Got 10 or more in a column? Tap <b>← Bundle 10</b> to trade them for 1 disk in the next column.'])+
+ make(_,L){const[a,b]=addPair(L),c=colProb(a,b,'+');return{...c,html:`<p class="big" style="font-size:clamp(30px,8vw,44px)">${a} + ${b}</p>`+pvLive([`The chart shows ${a}. Add ${b}: tap <b>+ one</b> to put in ${unitf(b)}.`,'Got 10 or more in a column? Tap <b>← Bundle 10</b> to trade them for 1 disk in the next column.','Watch the numbers at the top of the chart. They show your answer building.'])+
  stepBox(2,'Write it in numbers',['Start with the <b>ones</b> on the right. Add them and write the answer in the box below.','Got 10 or more? Write only the ones digit, then put a <b>1</b> in the small <b>new</b> box under the next column. That is your bundle.','Then add the next column, and count the 1 in the new box too.'],c.html),hl:'Show me how',
-  hint:`<p>${addSteps(a,b)}</p>`,yay:`${a} + ${b} = ${a+b}.`,mount:q=>liveChart(q.querySelector('.pvx'),cols(a,b),'add')}}},
+  hint:`<p>${addSteps(a,b)}</p>`,yay:`${a} + ${b} = ${a+b}.`,mount:q=>liveChart(q.querySelector('.pvx'),cols(a),'both')}}},
 {id:'make-ten',sec:3,t:'Make a Ten',d:'Break apart a number to make the next ten or hundred.',ic:[1,3],
  how:'Fill in the number bond. Take just enough from the second number to make the next ten (on Challenge, the next hundred). Then add the rest.',
  make(_,L){let a,b;const step=L===2?100:10;if(L===0){a=R(6,9);b=R(11-a,9)}else if(L===1){do a=R(13,89);while(a%10<4);b=R(10-a%10+1,10-a%10+60)}else{a=R(1,8)*100+R(80,98);b=R(100-a%100+5,100-a%100+90)}
@@ -434,7 +448,7 @@ G.push(
   hint:`<p>${o1>0?'Add':'Take away'} one ${Math.abs(o1)===10?'ten':'hundred'} disk${o2?`, then ${o2>0?'add':'take away'} one hundred disk`:''}.</p>`,hl:'Give me a clue'}}},
 {id:'sub-disks',sec:4,t:'Place Value Take Away',d:'Subtract with disks. Unbundle when you need to.',ic:[2,3],
  how:'First take away with the disks. Then write it in numbers.',
- make(_,L){const[a,b]=subPair(L),c=colProb(a,b,'−');return{...c,html:`<p class="big" style="font-size:clamp(30px,8vw,44px)">${a} − ${b}</p>`+pvLive([`Take away ${b}. Tap a disk to take it away (tap again to put it back).`,'Not enough disks in a column? Tap <b>Unbundle →</b> on the column to its left to trade 1 disk for 10.'])+
+ make(_,L){const[a,b]=subPair(L),c=colProb(a,b,'−');return{...c,html:`<p class="big" style="font-size:clamp(30px,8vw,44px)">${a} − ${b}</p>`+pvLive([`Take away ${b}. Tap a disk to take it away (tap again to put it back).`,'Not enough disks in a column? Tap <b>Unbundle →</b> on the column to its left to trade 1 disk for 10.','The numbers at the top show how many disks are left in each column.'])+
  stepBox(2,'Write it in numbers',['Start with the <b>ones</b> on the right.','Top number too small? Borrow 1 from the column to its left. In that column\'s small box, write <b>1 less</b>.','In this column\'s small box, write <b>10 more</b>. For example, 2 becomes 12.','Then subtract each column, using the small box numbers when there are some.'],c.html),hl:'Show me how',
   hint:`<p>${subSteps(a,b)}</p>`,yay:`${a} − ${b} = ${a-b}.`,mount:q=>liveChart(q.querySelector('.pvx'),cols(a),'sub')}}},
 {id:'count-up',sec:4,t:'Count Up on the Number Line',d:'Subtract by hopping up from the smaller number.',ic:[1,5],
@@ -565,6 +579,52 @@ G.push(
   custom(q,c,win,oops){const ps=[...q.querySelectorAll('.pt')];ps.forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','button');p.onclick=()=>p.classList.toggle('on');p.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();p.classList.toggle('on')}}});
    c.innerHTML='<div class="tools"><button class="go" data-a="check">Check</button></div>';c.onclick=e=>{if(!e.target.closest('[data-a=check]'))return;const on=ps.filter(p=>p.classList.contains('on')).length;if(on===k)win();else oops(`You colored ${on}. We need ${k}.`)}}}}});
 
+const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+const orient=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+G.push(
+{id:'draw-shape',sec:9,nolv:1,t:'Draw a Shape',d:'Connect the dots to draw your own shapes.',ic:[3,3],
+ how:'Tap a dot to start. Tap more dots to draw the sides. Tap your first dot again to close the shape. Remember: tri means 3, quad means 4, pent means 5 and hex means 6.',
+ make(_,L){const n=pick([3,4,5,6,'rect']),nm=n==='rect'?'rectangle':SHN[n-3];
+  const txt=n==='rect'?'Draw a <b>rectangle</b>: 4 sides and 4 square corners.':`Draw a <b>${nm}</b>.`;
+  return{html:`<p class="ask">${txt}</p><svg class="geo" viewBox="0 0 300 300" role="img" aria-label="Dot grid for drawing"></svg>`,yay:n==='rect'?'That is a rectangle!':`That is a ${nm}. It has ${n} sides and ${n} angles.`,
+  custom(q,c,win,oops){const N=5,S=60,svg=q.querySelector('.geo'),xy=i=>[(i%N)*S+30,Math.floor(i/N)*S+30];let pts=[],closed=false;
+   const draw=()=>{const P=pts.map(xy);let h='';
+    if(P.length>1)h+=closed?`<polygon class="gl cl" points="${P.map(p=>p.join(',')).join(' ')}"/>`:`<polyline class="gl" points="${P.map(p=>p.join(',')).join(' ')}"/>`;
+    for(let i=0;i<N*N;i++){const[x,y]=xy(i);h+=`<circle class="gd${pts.includes(i)?' on':''}" cx="${x}" cy="${y}" r="${pts[0]===i&&!closed?11:7}"/><circle class="gh" data-i="${i}" cx="${x}" cy="${y}" r="27"/>`}svg.innerHTML=h};draw();
+   svg.onclick=e=>{const t=e.target.closest('.gh');if(!t)return;if(closed)return oops('Your shape is closed. Tap Check, or Undo to change it.');const i=+t.dataset.i;
+    if(pts.length>=3&&i===pts[0])closed=true;else if(pts.includes(i))return oops('You already used that dot.');else pts.push(i);say(closed?'Shape closed! Tap Check.':'','ok');draw()};
+   c.innerHTML='<div class="tools"><button class="go" data-a="check">Check</button><button class="soft" data-a="undo">Undo</button><button class="soft" data-a="clear">Clear</button></div>';
+   c.onclick=e=>{const a=e.target.dataset.a;if(a==='undo'){if(closed)closed=false;else pts.pop();draw();return}if(a==='clear'){pts=[];closed=false;draw();return}if(a!=='check')return;
+    if(!closed)return oops(pts.length<3?'Draw some more sides first.':'Tap your first dot again to close the shape.');
+    let V=pts.map(xy),ch=true;while(ch&&V.length>3){ch=false;for(let k=0;k<V.length;k++){const p=V[(k+V.length-1)%V.length],v=V[k],nx=V[(k+1)%V.length];if(orient(p,v,nx)===0){V.splice(k,1);ch=true;break}}}
+    const m=V.length;for(let i=0;i<m;i++)for(let j=i+2;j<m;j++){if(i===0&&j===m-1)continue;const a1=V[i],a2=V[(i+1)%m],b1=V[j],b2=V[(j+1)%m];if(orient(a1,a2,b1)*orient(a1,a2,b2)<0&&orient(b1,b2,a1)*orient(b1,b2,a2)<0)return oops('Your lines cross over each other. Try a shape that does not cross.')}
+    if(m===3&&orient(...V)===0)return oops('Those dots are all in a line. Spread them out!');
+    if(n==='rect'){if(m!==4)return oops(`Your shape has ${m} sides. A rectangle has 4.`);for(let k=0;k<4;k++){const p=V[(k+3)%4],v=V[k],nx=V[(k+1)%4];if((p[0]-v[0])*(nx[0]-v[0])+(p[1]-v[1])*(nx[1]-v[1])!==0)return oops('4 sides, good! But a rectangle needs 4 square corners.')}return win()}
+    if(m===n)return win();oops(`Your shape has ${m} sides${pts.length!==m?' (dots in a straight line make one side)':''}. We need ${n}.`)}}}}},
+{id:'cut-equal',sec:9,nolv:1,t:'Cut It Up',d:'Draw lines to split shapes into equal parts.',ic:[2,3],
+ how:'Drag your finger across the shape to draw a straight cut. Make every part the same size.',
+ make(_,L){let task;const tk=R(0,6);if(tk<3)task={n:tk+2};else{const[r,cc]=pick([[2,3],[3,2],[2,2],[3,3],[2,4]]);task={r,c:cc}}
+  const W=task.c?task.c*70:240,H=task.r?task.r*70:150,X=(320-W)/2,Y=(240-H)/2;
+  const txt=task.n?`Cut this shape into <b>${task.n} equal parts</b> (${FRS[task.n]}).`:`Cut this shape into <b>${task.r} rows</b> of <b>${task.c} equal squares</b>.`;
+  return{html:`<p class="ask">${txt}</p><svg class="cut" viewBox="0 0 320 240" role="img" aria-label="Shape to cut"></svg>`,yay:task.n?`${task.n} equal parts. Each one is 1 ${FR[task.n]}!`:`${task.r} rows of ${task.c} is ${task.r*task.c} squares.`,
+  custom(q,c,win,oops){const svg=q.querySelector('.cut');let V=[],Hc=[],st=null,pv=null;
+   const draw=()=>{let h=`<rect class="cr" x="${X}" y="${Y}" width="${W}" height="${H}"/>`;V.forEach(f=>{const x=X+W*f/12;h+=`<line class="cl" x1="${x}" y1="${Y}" x2="${x}" y2="${Y+H}"/>`});Hc.forEach(f=>{const y=Y+H*f/12;h+=`<line class="cl" x1="${X}" y1="${y}" x2="${X+W}" y2="${y}"/>`});
+    if(pv)h+=`<line class="cp" x1="${pv[0]}" y1="${pv[1]}" x2="${pv[2]}" y2="${pv[3]}"/>`;svg.innerHTML=h};draw();
+   const hist=[];
+   svg.onpointerdown=e=>{e.preventDefault();st=svgPt(svg,e);svg.setPointerCapture(e.pointerId)};
+   svg.onpointermove=e=>{if(!st)return;const p=svgPt(svg,e);pv=[st.x,st.y,p.x,p.y];draw()};
+   svg.onpointerup=svg.onpointercancel=e=>{if(!st)return;const p=svgPt(svg,e),dx=p.x-st.x,dy=p.y-st.y;pv=null;const s0=st;st=null;
+    if(Math.hypot(dx,dy)<30){draw();return say('Drag your finger all the way across the shape.','hm')}
+    if(Math.abs(dy)>=Math.abs(dx)){const f=Math.round(((s0.x+p.x)/2-X)/W*12);if(f>0&&f<12&&!V.includes(f)){V.push(f);hist.push('v')}}
+    else{const f=Math.round(((s0.y+p.y)/2-Y)/H*12);if(f>0&&f<12&&!Hc.includes(f)){Hc.push(f);hist.push('h')}}say('','');draw()};
+   c.innerHTML='<div class="tools"><button class="go" data-a="check">Check</button><button class="soft" data-a="undo">Undo</button><button class="soft" data-a="clear">Clear</button></div>';
+   const sizes=a=>{const s=[0,...[...a].sort((x,y)=>x-y),12];return s.slice(1).map((v,i)=>v-s[i])},eq=a=>a.every(v=>v===a[0]);
+   c.onclick=e=>{const a=e.target.dataset.a;if(a==='undo'){const k=hist.pop();if(k==='v')V.pop();else if(k==='h')Hc.pop();draw();return}if(a==='clear'){V=[];Hc=[];hist.length=0;draw();return}if(a!=='check')return;
+    const cw=sizes(V),rh=sizes(Hc),parts=cw.length*rh.length;if(!V.length&&!Hc.length)return oops('Drag across the shape to draw a cut.');
+    if(task.n){if(parts!==task.n)return oops(`You made ${parts} parts. We need ${task.n}.`);if(!eq(cw)||!eq(rh))return oops('Close! The parts are not all the same size yet. Tap Undo and try again.');return win()}
+    if(rh.length!==task.r||cw.length!==task.c)return oops(`You made ${rh.length} ${rh.length>1?'rows':'row'} of ${cw.length}. We need ${task.r} rows of ${task.c}.`);
+    if(!eq(cw)||!eq(rh))return oops('Right number of rows and columns! Now make every square the same size.');win()}}}}});
+
 const app=$('#app'),opt={};let cur=null,Q=null,lvl=0;
 function say(t,c){const f=$('#fb');if(!f)return;f.textContent=t;f.className='fb';void f.offsetWidth;f.className='fb '+(c||'')}
 function icon(g){const[r,c]=g.ic;return`<span class="ic" style="grid-template-columns:repeat(${c},9px)" aria-hidden="true">${'<i></i>'.repeat(r*c)}</span>`}
@@ -576,8 +636,8 @@ function home(){cur=null;document.title='Math playground';
  ORDER.map(i=>[SEC[i],i]).map(([s,i])=>`<section class="sec" style="--k:${s.c}"><div class="wrap"><h2>${s.n}</h2><p>${s.d}</p><div class="cards">${G.filter(g=>g.sec===i).map(g=>`<a class="cd" href="#${g.id}">${icon(g)}<div><b>${g.t}</b><span>${g.d}</span></div></a>`).join('')}</div></div></section>`).join('')+
  `<footer><div class="wrap">No scores, no sign-in, nothing saved. Just play.</div></footer>`}
 function open(g){cur=g;document.title=g.t+' · Math playground';const S=SEC[g.sec];
- app.innerHTML=`<div class="game wrap" style="--k:${S.c}"><nav class="top"><a class="back" href="#">← All games</a><span class="tag">${S.n}</span></nav><h1>${g.t}</h1><p class="how">${g.how}</p><div class="lv" role="group" aria-label="Level"></div>${g.opts?'<div class="chips" role="group"></div>':''}<div class="play"><div class="q" id="q"></div><div><div class="fb" id="fb" aria-live="polite"></div><div id="ctl"></div></div></div></div>`;
- levels();if(g.opts)chips();next()}
+ app.innerHTML=`<div class="game wrap" style="--k:${S.c}"><nav class="top"><a class="back" href="#">← All games</a><span class="tag">${S.n}</span></nav><h1>${g.t}</h1><details class="tipd how" data-s="how"${TIPS.how?' open':''}><summary>How to play</summary><p>${g.how}</p></details><div class="lv" role="group" aria-label="Level"></div>${g.opts?'<div class="chips" role="group"></div>':''}<div class="play"><div class="q" id="q"></div><div><div class="fb" id="fb" aria-live="polite"></div><div id="ctl"></div></div></div></div>`;
+ if(g.nolv)$('.lv').remove();else levels();if(g.opts)chips();next()}
 function levels(){const el=$('.lv');el.innerHTML=LV.map((n,i)=>`<button aria-pressed="${i===lvl}" data-l="${i}"><span class="st">${'★'.repeat(i+1)}</span>${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;levels();next()}}
 function chips(){const g=cur,o=g.opts,v=opt[g.id]??o.def,el=$('.chips');
  el.setAttribute('aria-label',o.lab);el.innerHTML=`<small>${o.lab}:</small>`+o.list.map(x=>`<button class="chip" aria-pressed="${x===v}" data-v="${x}">${x}</button>`).join('');
